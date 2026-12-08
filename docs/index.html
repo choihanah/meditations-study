@@ -295,9 +295,119 @@
     .en-text {
       font-family: Georgia, "Times New Roman", "AppleMyungjo", serif;
       font-size: 17px;
-      line-height: 1.68;
+      line-height: 1.78;
       color: #f4f7fb;
       margin: 0;
+      word-break: keep-all;
+    }
+
+    .en-word {
+      display: inline;
+      padding: 1px 2px;
+      margin: 0 -1px;
+      border-radius: 5px;
+      cursor: pointer;
+      border-bottom: 1px dotted rgba(216, 174, 94, 0.28);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .en-word:hover,
+    .en-word:active {
+      background: rgba(216, 174, 94, 0.18);
+      border-bottom-color: var(--accent);
+    }
+
+    .en-word.selected {
+      background: rgba(216, 174, 94, 0.28);
+      color: #fff6dc;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .word-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .word-popover {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(11, 14, 20, 0.85);
+      border: 1px solid rgba(216, 174, 94, 0.42);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeSlideIn 0.16s ease;
+    }
+
+    .word-popover.show {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .word-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .word-popover-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .word-term {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f7d388;
+    }
+
+    .word-pos {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .word-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .word-mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .word-mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .word-meaning {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--text);
       word-break: keep-all;
     }
 
@@ -660,6 +770,7 @@
     </div>
   </div>
 
+  <script src="./word_dict.js"></script>
   <script>
     (() => {
       // ─────────────────────────────────────────────────────────────
@@ -1048,7 +1159,7 @@
         }
       }
 
-      function speakEnglish(text) {
+      function speakEnglish(text, rate = 0.92) {
         if (!("speechSynthesis" in window)) {
           showToast("이 브라우저는 음성 읽기를 지원하지 않습니다");
           return;
@@ -1056,8 +1167,120 @@
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "en-US";
-        utter.rate = 0.92;
+        utter.rate = rate;
         window.speechSynthesis.speak(utter);
+      }
+
+      // 영문 텍스트의 모든 영단어를 탭 가능한 span으로 변환
+      function renderClickableEnglish(text) {
+        const src = String(text || "");
+        const wordRe = /[A-Za-z]+(?:-[A-Za-z]+)*/g;
+        let out = "";
+        let lastIdx = 0;
+        let match;
+        while ((match = wordRe.exec(src)) !== null) {
+          out += escapeHtml(src.slice(lastIdx, match.index));
+          const token = match[0];
+          // 소유격 's (예: man's 의 s)는 직전 문자가 ' 이고 길이가 1이면 단독 단어로 묶지 않음
+          const prevChar = match.index > 0 ? src[match.index - 1] : "";
+          if (token.toLowerCase() === "s" && (prevChar === "'" || prevChar === "’")) {
+            out += escapeHtml(token);
+          } else {
+            out += `<span class="en-word" data-word="${escapeHtml(token)}" role="button" tabindex="0">${escapeHtml(token)}</span>`;
+          }
+          lastIdx = wordRe.lastIndex;
+        }
+        out += escapeHtml(src.slice(lastIdx));
+        return out;
+      }
+
+      function lookupWordLocal(rawWord) {
+        const dict = window.WORD_DICT || {};
+        const key = String(rawWord || "").toLowerCase();
+        if (dict[key]) return { pos: dict[key][0], meaning: dict[key][1] };
+        // 간단한 복수/과거/진행형 어간 폴백
+        const candidates = [];
+        if (key.endsWith("ies")) candidates.push(key.slice(0, -3) + "y");
+        if (key.endsWith("es")) candidates.push(key.slice(0, -2));
+        if (key.endsWith("s")) candidates.push(key.slice(0, -1));
+        if (key.endsWith("ed")) {
+          candidates.push(key.slice(0, -2), key.slice(0, -1));
+        }
+        if (key.endsWith("ing")) {
+          candidates.push(key.slice(0, -3), key.slice(0, -3) + "e");
+        }
+        for (const c of candidates) {
+          if (dict[c]) return { pos: dict[c][0], meaning: `${dict[c][1]} (원형: ${c})` };
+        }
+        return null;
+      }
+
+      async function handleWordTap(wordEl) {
+        const rawWord = wordEl.dataset.word || "";
+        if (!rawWord) return;
+
+        el.studyScroll.querySelectorAll(".en-word.selected").forEach((node) => {
+          node.classList.remove("selected");
+        });
+        wordEl.classList.add("selected");
+
+        // 즉시 영어 발음 재생
+        speakEnglish(rawWord, 0.85);
+
+        const popover = document.getElementById("wordPopover");
+        if (!popover) return;
+
+        const naverUrl = `https://en.dict.naver.com/#/search?query=${encodeURIComponent(rawWord)}`;
+        const local = lookupWordLocal(rawWord);
+
+        const renderPopover = (pos, meaning) => {
+          popover.innerHTML = `
+            <div class="word-popover-head">
+              <div class="word-popover-title">
+                <span class="word-term">${escapeHtml(rawWord)}</span>
+                ${pos ? `<span class="word-pos">${escapeHtml(pos)}</span>` : ""}
+              </div>
+              <div class="word-actions">
+                <button id="wordSpeakBtn" class="word-mini-btn" type="button">🔊 다시 듣기</button>
+                <a class="word-mini-btn" href="${naverUrl}" target="_blank" rel="noopener">사전</a>
+                <button id="wordCloseBtn" class="word-mini-btn" type="button" aria-label="닫기">✕</button>
+              </div>
+            </div>
+            <div class="word-meaning">${escapeHtml(meaning)}</div>
+          `;
+          popover.classList.add("show");
+
+          document.getElementById("wordSpeakBtn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            speakEnglish(rawWord, 0.85);
+          });
+          document.getElementById("wordCloseBtn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            popover.classList.remove("show");
+            wordEl.classList.remove("selected");
+          });
+        };
+
+        if (local) {
+          renderPopover(local.pos, local.meaning);
+          return;
+        }
+
+        // 내장 사전에 없는 새 구절 단어는 온라인 무료 영영사전으로 폴백
+        renderPopover("조회 중", "뜻을 불러오는 중입니다...");
+        try {
+          const res = await fetch(
+            `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(rawWord.toLowerCase())}`
+          );
+          if (!res.ok) throw new Error("not found");
+          const data = await res.json();
+          const entry = data[0]?.meanings?.[0];
+          const pos = entry?.partOfSpeech || "영단어";
+          const def = entry?.definitions?.[0]?.definition || "우측 [사전] 버튼에서 뜻을 확인해 보세요.";
+          renderPopover(pos, def);
+        } catch {
+          renderPopover("단어", "내장 사전에 없는 단어입니다. 우측 [사전] 버튼으로 네이버 사전을 열 수 있어요.");
+        }
       }
 
       // ─────────────────────────────────────────────────────────────
@@ -1161,11 +1384,21 @@
               <span>1단계 · ENGLISH ORIGINAL</span>
               <span>${idx + 1} / ${visible.length}</span>
             </div>
-            <p class="en-text">${escapeHtml(item.en_text)}</p>
+            <p class="en-text">${renderClickableEnglish(item.en_text)}</p>
+            <div class="word-hint">💡 아무 영단어나 탭하면 발음과 뜻을 바로 확인할 수 있어요</div>
+            <div id="wordPopover" class="word-popover" aria-live="polite"></div>
           </article>
 
           ${layersHtml}
         `;
+
+        // 영단어 터치 발음 + 뜻 팝업 이벤트
+        el.studyScroll.querySelectorAll(".en-word").forEach((wordEl) => {
+          wordEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            handleWordTap(wordEl);
+          });
+        });
 
         // 카드 및 버튼 이벤트 바인딩
         document.getElementById("ttsBtn").addEventListener("click", (e) => {
