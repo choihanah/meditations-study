@@ -211,12 +211,17 @@
     /* ── Main Scrollable Study Area ── */
     .study-scroll {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px 14px 18px;
+      padding: 14px 14px 24px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .study-scroll > * {
+      flex-shrink: 0;
     }
 
     .verse-meta {
@@ -296,34 +301,6 @@
       word-break: keep-all;
     }
 
-    /* Tap-to-Reveal Banner */
-    .reveal-cta {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px dashed rgba(216, 174, 94, 0.45);
-      background: rgba(216, 174, 94, 0.08);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background 0.15s ease;
-    }
-
-    .reveal-cta:active {
-      background: rgba(216, 174, 94, 0.18);
-    }
-
-    .reveal-cta.all-open {
-      border-style: solid;
-      border-color: rgba(78, 196, 134, 0.35);
-      background: rgba(78, 196, 134, 0.08);
-      color: var(--green);
-    }
-
     /* 4 Learning Layer Cards */
     .layer-card {
       background: var(--surface);
@@ -333,7 +310,7 @@
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
       position: relative;
-      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .layer-card:active {
@@ -1138,8 +1115,6 @@
         state.currentId = item.id;
 
         const allOpen = state.revealedStep >= 4;
-        const nextStepNum = state.revealedStep + 1;
-        const nextLayer = LAYER_META.find((l) => l.step === nextStepNum);
 
         const layersHtml = LAYER_META.map((layer) => {
           const isOpen = state.revealedStep >= layer.step;
@@ -1189,17 +1164,6 @@
             <p class="en-text">${escapeHtml(item.en_text)}</p>
           </article>
 
-          <button id="revealNextBtn" class="reveal-cta ${allOpen ? "all-open" : ""}" type="button">
-            <span>
-              ${
-                allOpen
-                  ? "✨ 4단계 학습 카드가 모두 열렸습니다"
-                  : `👆 화면 터치로 열기 (${nextStepNum}/4): ${nextLayer.icon} ${nextLayer.title}`
-              }
-            </span>
-            <span>${allOpen ? "접기" : "열기"}</span>
-          </button>
-
           ${layersHtml}
         `;
 
@@ -1213,16 +1177,6 @@
           e.stopPropagation();
           state.revealedStep = allOpen ? 0 : 4;
           renderStudyCanvas();
-        });
-
-        document.getElementById("revealNextBtn").addEventListener("click", () => {
-          if (state.revealedStep < 4) {
-            state.revealedStep += 1;
-          } else {
-            state.revealedStep = 0;
-          }
-          renderStudyCanvas();
-          scrollToRevealedCard(state.revealedStep);
         });
 
         el.studyScroll.querySelectorAll(".layer-card").forEach((card) => {
