@@ -1,0 +1,155 @@
+﻿id,en_text,ko_trans,hanja_breakdown,eng_etymology,system_analogy,completed,study_date,my_note
+Book 1-1,From my grandfather Verus I learned good morals and the government of my temper.,할아버지 베루스로부터 나는 올바른 품성과 분노를 다스리는 법을 배웠다.,"[品性(품성) · 節制(절제)]
+• 品(물건/품격 품): 口(입 구)가 세 개 모여 층층이 쌓인 모양 → 여러 요소가 조화롭게 균형을 이루어 격이 높아진 3D 피라미드 구조
+• 性(성품 성): 忄(마음 심) + 生(날 생) → 마음속에서 날 때부터 자연스럽게 자라나는 본래의 결
+• 節(마디 절): 竹(대나무 죽) + 即(곧 즉) → 대나무가 곧게 뻗되 일정 간격마다 단단한 매듭(마디)을 만들어 부러지지 않게 제어하는 입체 이미지
+• 制(제어할 제): 未(가지가 무성한 나무) + 刂(칼 도) → 삐져나온 가지를 칼로 깔끔하게 다듬어 형태를 유지하는 모습","• government (통제/다스림): 그리스어 kybernan(배의 키를 잡다) → 라틴어 gubernare에서 유래. 거친 파도 속에서도 방향타를 꽉 쥐고 항로를 유지하는 이미지 (cybernetics '사이버네틱스'와 같은 어원)
+• temper (기질/분노 조절): 라틴어 temperare(적절한 비율로 섞다, 단련하다) → 뜨겁게 달군 쇠를 식혀 단단하게 담금질(tempering)하듯 감정의 온도를 알맞게 맞추는 모습","감정(temper)을 다스리는 것은 시스템에 제어 루프(Feedback Control Loop, PID 제어기)를 다는 것과 같습니다. 외부 입력으로 온도가 급상승할 때 무작정 폭주하지 않고, '사이버네틱스(kybernan: 조타)'의 어원처럼 기준값(Setpoint)으로 부드럽게 되돌리는 자기 조절 메커니즘을 설계하는 것입니다.",FALSE,,
+Book 2-1,"Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me, can neither be injured by any of them, nor can I be angry with my kinsman, nor hate him.","아침을 시작하며 스스로에게 말하라. '오늘 나는 참견쟁이, 배은망덕한 자, 오만한 자, 기만적인 자, 시기하는 자, 비사교적인 자를 만나게 될 것이다.' 그들이 그렇게 행동하는 것은 선과 악에 대한 무지 때문이다. 하지만 선의 본성이 아름답고 악의 본성이 추하며, 잘못을 저지르는 자 역시 나와 같은 본성을 지닌 동족임을 아는 나는 그들 누구에게도 해를 입지 않으며, 동족에게 분노하거나 그를 미워할 수 없다.","[不動心(부동심) · 寬容(관용)]
+• 不(아닐 부): 一(하늘/지평선) 아래 뿌리 내린 씨앗이 땅을 뚫고 올라오다 막힌 모습 → '아니다/멈추다'의 단단한 차단막 이미지
+• 動(움직일 동): 重(무거울 중, 무거운 짐을 진 사람) + 力(힘 력, 근육/쟁기) → 무거운 물체를 힘으로 밀어 이동시키는 3D 역학 이미지
+• 心(마음 심): 심장의 좌우 심방·심실과 혈관 모양을 본뜬 상형자 → 몸 한가운데서 맥동하는 코어 엔진 이미지
+• 寬(너그러울 관): 宀(집 면, 넓은 지붕) + 莧(뿔이 넓게 퍼진 산양) → 거대한 돔 지붕 아래 어떤 것도 넉넉히 품어주는 공간
+• 容(담을 용): 宀(집 면) + 谷(골짜기 곡) → 지붕 아래 깊은 골짜기처럼 외부 충격을 흡수·수용하는 그릇","• ignorant (무지한): in-(아니다) + gnarus(알고 있는, 라틴어 gno- '알다') → 지식의 스위치가 꺼져 있는 상태 (know, diagnose와 같은 어근)
+• arrogant (오만한): ad-(~쪽으로) + rogare(요구하다, 묻다) → 자기 것이 아닌 존경과 권리를 억지로 자기 쪽으로 끌어당겨 요구하는 모습","아침에 악성 트래픽(무례함·오만함)을 미리 예상하는 것은 서버 시작 시 전역 예외 처리기(Global Exception Handler)와 Rate Limiter를 미리 등록해 두는 것과 같습니다. 잘못된 입력(Bad Request)이 들어왔다고 서버 프로세스가 화를 내며 크래시(Crash) 나지 않고, '클라이언트 버그(무지)구나' 하고 우아하게 400 응답을 반환하며 안정성을 유지하는 설계입니다.",FALSE,,
+Book 2-5,"Every moment think steadily as a Roman and a man to do what thou hast in hand with perfect and simple dignity, and feeling of affection, and freedom, and justice; and to give thyself relief from all other thoughts. And thou wilt give thyself relief, if thou doest every act of thy life as if it were the last.","매 순간 로마인이자 한 인간으로서, 지금 손에 쥔 일을 완벽하고 소박한 품위, 애정, 자유, 그리고 정의로써 해내는 데 흔들림 없이 집중하라. 그리고 그 밖의 모든 잡념에서 스스로를 해방하라. 인생의 모든 행동을 마치 마지막 행동인 것처럼 행한다면, 너는 스스로에게 완전한 해방감을 선물하게 될 것이다.","[專念(전념) · 威嚴(위엄)]
+• 專(오로지 전): 叀(실패를 돌리는 모양) + 寸(손 마디 촌) → 손으로 실패를 한 방향으로만 정교하게 감아 올리는 집중의 3D 이미지
+• 念(생각 념): 今(이제 금) + 心(마음 심) → '지금 이 순간(今)'에 '마음(心)'을 딱 고정해 둔 상태
+• 威(위엄 위): 戊(창 무) + 女(여자 녀, 자세를 바르게 앉은 사람) → 불필요한 과시 없이도 단단한 중심과 기품이 서려 있는 모습
+• 嚴(엄할 엄): 口口(울려 퍼지는 소리) + 厂(절벽) + 敢(감히 감) → 깎아지른 절벽처럼 흔들리지 않는 단단한 기준","• dignity (품위/존엄): 라틴어 dignus(가치 있는)에서 유래 → 외부 장식이 아니라 그 자체로 무게와 가치가 느껴지는 상태 (decent, decorate와 같은 어근)
+• relief (해방/안도): re-(다시) + levare(들어 올리다, 가볍게 하다) → 어깨를 짓누르던 무거운 짐을 번쩍 들어 올려 내려놓는 물리적 해방감 (elevate, lever와 동원)","잡념을 끊고 지금 손에 쥔 일에 몰입하는 것은 불필요한 백그라운드 스레드와 컨텍스트 스위칭(Context Switching)을 모두 종료하고, 단일 핵심 태스크에 CPU 코어를 전용 할당(Thread Affinity)하는 것과 같습니다. 매 실행이 마지막 배포인 것처럼 깔끔하게 커밋하면 기술 부채와 잡념이 남지 않습니다.",FALSE,,
+Book 2-11,"Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.","너는 바로 지금 이 순간에도 삶을 떠날 수 있으므로, 모든 행동과 생각을 그에 맞추어 다스려라.","[死生(사생) · 規律(규율)]
+• 規(법 규): 夫(사내/사람 부) + 見(볼 견) → 컴퍼스를 들고 기준선을 정확히 바라보며 원을 그리는 기하학적 이미지
+• 律(법칙 률): 彳(걸을 척) + 聿(붓 율) → 걸어가는 발걸음을 붓으로 선을 긋듯 바르게 정렬하는 모습
+• 瞬(눈 깜짝일 순): 目(눈 목) + 舜(무궁화/순식간 순) → 눈꺼풀이 한 번 닫혔다 열리는 찰나의 시간 단면","• depart (떠나다): de-(완전히 분리되어) + partire(나누다, 라틴어 pars '부분') → 붙어 있던 자리에서 자신을 깔끔하게 분리해 출발하는 이미지 (part, partition과 동원)
+• regulate (규율하다/조정하다): 라틴어 regula(곧은 자, 기준 막대)에서 유래 → 삐뚤어진 선을 곧은 자(ruler)에 대고 반듯하게 맞추는 동작","언제든 프로세스가 `SIGTERM` 신호를 받고 종료될 수 있다고 가정하면, 시스템은 자연스럽게 Graceful Shutdown과 원자적 트랜잭션(Atomic Transaction)을 지키게 됩니다. 언제 전원이 꺼져도 부끄럽지 않은 깨끗한 상태(Clean State)를 매 순간 유지하는 설계 철학입니다.",FALSE,,
+Book 2-14,"Though thou shouldest be going to live three thousand years, and as many times ten thousand years, still remember that no man loses any other life than this which he now lives, nor lives any other than this which he now loses.","네가 설령 삼천 년을 살거나 삼만 년을 산다 하더라도 기억하라. 누구도 지금 자신이 살고 있는 이 삶 외의 다른 삶을 잃는 것이 아니며, 지금 잃어가고 있는 이 순간 외의 다른 삶을 사는 것도 아니다.","[現在(현재) · 刹那(찰나)]
+• 現(나타날 현): 王(구슬 옥) + 見(볼 견) → 원석 속에 숨어 있던 보석이 빛을 받아 눈앞에 선명하게 드러나는 3D 이미지
+• 在(있을 재): 才(싹이 땅을 뚫고 나오는 모양) + 土(흙 토) → 바로 이 땅 위에 지금 발을 딛고 뿌리내려 존재하는 모습
+• 刹(절/순간 찰): 산스크리트어 kṣaṇa(손가락 한 번 튕기는 1/75초의 극미한 시간)의 음역 → 쪼갤 수 없는 최소 시간 단위","• remember (기억하다): re-(다시) + memor(마음에 새긴, 라틴어) → 흩어졌던 기억의 조각을 다시 마음의 무대 위로 불러오는 동작 (memory, commemorate와 동원)
+• lose (잃다): 고대 영어 losian(사라지다, 풀려나다) → 쥐고 있던 매듭이 스르르 풀려 손에서 떠나가는 이미지 (loose '느슨한'과 같은 어근)","과거 로그는 이미 불변(Immutable) 아카이브로 넘어갔고 미래 이벤트는 아직 큐(Queue)에 도착하지 않았습니다. 우리가 실제로 읽고 쓸 수 있는 유일한 활성 프레임은 현재 스택 프레임(Current Stack Frame) 하나뿐입니다. 3,000년의 업타임이 있든 1시간이든, 지금 처리 중인 틱(Tick) 하나의 가치는 동일합니다.",FALSE,,
+Book 3-4,"Do not waste the remainder of thy life in thoughts about others, when thou dost not refer thy thoughts to some object of common utility.","공동의 이익이라는 목적과 연결되지 않는 한, 타인에 대한 생각으로 남은 인생을 낭비하지 마라.","[公利(공리) · 浪費(낭비)]
+• 公(공평할 공): 八(나눌 팔) + 厶(사사로울 사) → 사사로운 욕심의 울타리를 활짝 열어젖혀 모두에게 공평하게 나누는 입체 구조
+• 利(이로울 리): 禾(벼 화) + 刂(칼 도) → 잘 익은 벼를 날카로운 낫으로 수확해 실질적 유익을 얻는 이미지
+• 浪(물결 랑): 氵(물 수) + 良(어질/고울 량) → 목적지 없이 출렁이며 사방으로 흩어지는 물결
+• 費(쓸 비): 弗(아닐 불, 묶인 것이 풀림) + 貝(조개 패, 재화) → 묶여 있던 귀한 자원이 줄줄 새어 나가는 모습","• waste (낭비하다): 라틴어 vastus(텅 빈, 황폐한)에서 유래 → 귀한 땅이나 시간을 아무 열매도 맺지 않는 황무지로 버려두는 이미지 (vast, devastate와 동원)
+• utility (유용성/이익): 라틴어 uti(사용하다) → 실질적인 도구로 쓰여 가치를 만들어내는 성질 (use, utilize와 같은 어근)",공동의 목표(비즈니스 로직)와 무관하게 남을 감시하고 추측하는 것은 프로덕션 서버에서 의미 없는 폴링 루프(Busy-Waiting Loop)를 돌며 CPU와 메모리를 태우는 것과 같습니다. 가치 없는 백그라운드 잡을 `kill`하고 핵심 워커에 리소스를 집중해야 합니다.,FALSE,,
+Book 3-5,"Labour not unwillingly, nor without regard to the common interest, nor without due consideration, nor with distraction; nor let studied ornament set off thy thoughts, and be not either a man of many words, or busy about too many things.","마지못해 일하지 말고, 공동의 이익을 저버리지 말며, 충분한 숙고 없이 혹은 산만한 마음으로 일하지 마라. 억지로 꾸민 미사여구로 생각을 치장하지 말고, 말이 너무 많거나 지나치게 많은 일에 손을 대는 사람이 되지 마라.","[熟考(숙고) · 簡潔(간결)]
+• 熟(익을 숙): 孰(누구/삶을 숙) + 灬(불 화) → 불 위에서 재료를 천천히 뜸 들여 속까지 완전히 익히는 3D 요리 이미지
+• 考(생각할 고): 耂(늙을 로, 경험) + 丂(구부러진 지팡이/숨 고름) → 서두르지 않고 깊은 호흡으로 사안을 끝까지 살피는 모습
+• 簡(간단할 간): 竹(대나무 죽) + 間(사이 간) → 대나무 죽간에 꼭 필요한 핵심 글자만 여백 있게 새긴 구조
+• 潔(깨끗할 결): 氵(물 수) + 絜(실타래를 묶어 정리할 혈) → 엉킨 실을 말끔히 묶고 물로 씻어낸 듯 군더더기 없는 상태","• distraction (산만함): dis-(사방으로) + trahere(끌어당기다) → 하나로 모여 있어야 할 주의력이 사방으로 찢겨 끌려가는 물리적 이미지
+• ornament (장식): 라틴어 ornare(장비하다, 꾸미다) → 본질 위에 덧붙인 겉치레 (adorn과 동원)","과한 미사여구와 너무 많은 일에 손을 대는 것은 전형적인 오버엔지니어링(Over-engineering)과 스코프 크립(Scope Creep)입니다. 좋은 아키텍처는 KISS 원칙(Keep It Simple, Stupid)에 따라 불필요한 장식과 중복 기능을 덜어내고, 꼭 필요한 핵심 책임을 단단하게 구현합니다.",FALSE,,
+Book 4-3,"Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself. For nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.","사람들은 시골집, 바닷가, 산속 같은 피난처를 찾으며 너 역시 그런 곳을 몹시 갈망하곤 한다. 하지만 이는 지극히 평범한 사람들의 습성일 뿐이다. 네가 원하기만 하면 언제든 너 자신의 내면으로 물러날 수 있는 힘이 네 안에 있기 때문이다. 인간이 자신의 영혼보다 더 고요하고 번뇌에서 자유로운 피난처를 찾을 수 있는 곳은 어디에도 없다.","[內省(내성) · 靜謐(정밀)]
+• 內(안 내): 冂(집의 외벽/경계선) + 入(들 입) → 외벽의 문을 통과해 안쪽 공간으로 깊숙이 걸어 들어가는 3D 진입 이미지
+• 省(살필 성): 少(가늘게 뜸) + 目(눈 목) → 눈을 가늘게 뜨고 안쪽을 정밀하게 스캔하듯 들여다보는 모습
+• 靜(고요할 정): 靑(푸를 청, 맑고 깨끗함) + 爭(다툴 쟁, 양쪽 힘이 균형을 이룸) → 팽팽한 힘이 균형을 이루어 미동도 없이 맑게 고요한 상태
+• 謐(고요할 밀): 言(말씀 언) + 必(고정) + 皿(그릇 명) → 소음이 그릇 안에 단단히 봉인되어 적막한 모습","• retreat (피난처/후퇴): re-(뒤로) + trahere(끌어당기다, 라틴어) → 소란한 전선에서 자신을 뒤로 끌어내어 안전한 기지로 되돌리는 동작 (tractor, attract와 동원)
+• retire (물러나다): re-(뒤로) + tirer(당기다, 프랑스어) → 외부 세계에 걸려 있던 주의력의 밧줄을 내면 쪽으로 회수하는 이미지","휴양지를 찾아다니는 것은 매번 외부 클라우드 리전을 옮겨 다니며 지연 시간(Latency)을 줄이려는 시도와 같습니다. 반면 내면으로의 후퇴는 네트워크 I/O를 타지 않고 초고속 로컬 인메모리 캐시(In-Memory Cache)나 격리 샌드박스로 즉시 전환하는 것과 같아, 언제 어디서나 O(1) 비용으로 평온을 회복할 수 있습니다.",FALSE,,
+Book 4-7,"Take away thy opinion, and then there is taken away the complaint, 'I have been harmed.' Take away the complaint, 'I have been harmed,' and the harm is taken away.",너의 선입견을 치워버려라. 그러면 '나는 해를 입었다'는 불평이 사라진다. '나는 해를 입었다'는 불평을 치워버려라. 그러면 그 해악 자체가 사라진다.,"[先入見(선입견) · 除去(제거)]
+• 先(먼저 선): 之(발걸음) + 儿(사람 인) → 남들보다 한 발 앞서 나아가 이미 자리를 선점해 버린 모습
+• 除(덜 제): 阝(언덕 부, 계단) + 余(나 여, 지붕 아래 여백) → 계단 위 불필요한 장애물을 쓸어내어 깔끔히 비우는 3D 이미지
+• 去(갈 거): 大(사람) + 凵(그릇/문) → 그릇 밖으로 뚜벅뚜벅 걸어 나가 완전히 떠나보내는 모습","• opinion (의견/판단): 라틴어 opinari(추측하다, 생각하다)에서 유래 → 객관적 사실(Fact)이 아니라 머릿속에서 덧씌운 가설적 판단 (option '선택'과 어원적 친연)
+• complaint (불평): com-(완전히) + plangere(가슴을 치며 통곡하다, 라틴어) → 스스로 가슴을 두드리며 고통을 증폭시키는 소리 (plague와 같은 어근)","'해를 입었다'는 감정은 원본 데이터(Raw Data)가 아니라 우리가 임의로 추가한 계산 필드(Computed Field)입니다. 데이터 파이프라인에서 불필요한 `opinion` 변환 노드를 제거하면, 다운스트림에서 발생하던 `HarmException` 경보 자체가 연쇄적으로 사라집니다.",FALSE,,
+Book 4-24,"'Occupy thyself with few things,' says the philosopher, 'if thou wouldst be tranquil.' But consider if it would not be better to say, 'Do what is necessary, and whatever the reason of the animal which is naturally social requires, and as it requires.' For this brings not only the tranquillity which comes from doing well, but also that which comes from doing few things.","철학자는 '평온해지고 싶다면 적은 일에만 몰두하라'고 말했다. 하지만 이렇게 말하는 편이 더 낫지 않겠는가? '꼭 필요한 일, 그리고 본래 사회적 존재인 인간의 이성이 요구하는 일을 그것이 요구하는 방식대로 행하라.' 그렇게 하면 일을 잘 해냈다는 평온함뿐 아니라, 적은 일만 한다는 평온함까지 함께 얻게 된다.","[本質(본질) · 平穩(평온)]
+• 本(근본 본): 木(나무 목) + 一(뿌리 표시) → 나무의 가장 핵심인 땅속 뿌리를 정확히 가리키는 입체 단면
+• 質(바탕 질): 斤斤(두 개의 도끼, 정밀한 저울추) + 貝(조개 패) → 무게를 정확히 달아 확인한 변치 않는 알맹이
+• 平(평평할 평): 물결이 잔잔해져 수평선을 이룬 상형 → 기울어짐 없는 완벽한 균형
+• 穩(평온할 온): 禾(벼 화) + 隱의 생략(안정되게 숨김/마음) → 추수한 곡식이 곳간에 안전히 쌓여 마음이 놓이는 상태","• tranquil (평온한): trans-(완전히 관통하여) + quies(고요함, 휴식) → 겉뿐 아니라 속까지 완전히 고요함이 스며든 상태 (quiet, quit과 같은 어근)
+• necessary (필수적인): ne-(아니다) + cedere(물러나다, 양보하다) → 절대로 뒤로 물러서거나 빼버릴 수 없는 핵심 요소 (recede, proceed와 동원)","단순히 기능 수를 줄이는 것보다 중요한 것은 MVP(Minimum Viable Product)의 핵심 요구사항을 정확히 정의하는 것입니다. 불필요한 기능 80%를 과감히 제거(Deprecate)하고 필수 코어 20%를 완벽하게 구현하면, 코드베이스는 가벼워지고 시스템 신뢰도는 극대화됩니다.",FALSE,,
+Book 4-49,"Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.",파도가 끊임없이 부딪쳐 부서지지만 굳건히 서서 주변 물결의 격노를 잠재우는 곶(바위 절벽)처럼 되어라.,"[確固(확고) · 鎭靜(진정)]
+• 確(굳을 확): 石(돌 석) + 隺(높이 날 학, 단단히 솟음) → 거대한 바위가 흔들림 없이 우뚝 솟아 있는 3D 암벽 이미지
+• 固(굳을 고): 囗(에워쌀 위, 성벽) + 古(옛 고, 오래된 방패) → 사방이 단단한 성벽으로 둘러싸여 오랜 세월에도 무너지지 않는 요새
+• 鎭(진압할 진): 金(쇠 금) + 眞(참 진) → 무거운 쇠추로 들뜬 파동을 묵직하게 눌러 가라앉히는 모습","• promontory (곶/바다로 돌출된 벼랑): pro-(앞으로) + mons/montis(산, 라틴어) → 바다 한가운데로 당당히 앞으로 솟아 나온 산줄기 (mountain, mount와 동원)
+• firm (굳건한): 라틴어 firmus(단단한, 흔들리지 않는) → 지반에 깊이 박혀 어떤 충격에도 밀리지 않는 상태 (confirm, affirm과 같은 어근)","외부의 거친 파도(트래픽 스파이크, DDoS, 장애 전파)를 정면으로 받아내며 내부 시스템을 보호하는 방파제는 아키텍처의 API 게이트웨이와 서킷 브레이커(Circuit Breaker)입니다. 겉에서 요란한 요청이 몰아쳐도 핵심 도메인 로직은 흔들림 없이 고요하게 버텨내는 고가용성(High Availability) 설계입니다.",FALSE,,
+Book 5-1,"In the morning when thou risest unwillingly, let this thought be present—I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? Or have I been made for this, to lie in the bed-clothes and keep myself warm?",아침에 일어나기 싫을 때는 이 생각을 떠올려라. '나는 인간으로서 해야 할 일을 하기 위해 일어나는 것이다.' 내가 존재하고 이 세상에 태어난 목적에 맞는 일을 하러 가는데 어찌 불만을 품을 수 있겠는가? 아니면 내가 이불 속에 누워 몸이나 따뜻하게 데우려고 만들어진 존재란 말인가?,"[使命(사명) · 本分(본분)]
+• 使(부릴 사): 亻(사람 인) + 吏(벼슬아치 리, 깃발을 든 관리) → 사명을 부여받아 현장으로 파견된 실행자 이미지
+• 命(명령/목숨 명): 亼(모을 집) + 口(입 구) + 卩(무릎 꿇은 사람) → 하늘의 명령이 내려와 존재의 이유를 각인하는 모습
+• 本(근본 본): 木(나무 목) + 一(뿌리 위치) → 나무의 땅속 뿌리 지점을 정확히 짚어낸 입체 단면도
+• 分(나눌 분): 八(양쪽으로 갈라짐) + 刀(칼 도) → 칼로 정확히 경계를 나누어 각자의 역할 몫을 할당하는 이미지","• exist (존재하다): ex-(바깥으로) + sistere(서다, 라틴어 stare) → 어둠이나 정지 상태에서 바깥으로 뚜렷이 '우뚝 서서 드러나는' 입체적 이미지
+• dissatisfied (불만족한): dis-(반대) + satis(충분한) + facere(만들다) → 그릇이 충분히 채워지지 않아 비어 있다고 느끼는 상태",이불 속에 머물고 싶은 유혹은 프로세스가 CPU 작업을 거부하고 영구 Sleep(Idle) 상태에 머무르려는 것과 같습니다. 객체가 생성자(Constructor)를 통해 메모리에 할당된 이유는 정해진 인터페이스(`workOfHuman()`)를 실행하기 위함입니다. 목적 메서드를 호출하지 않는 인스턴스는 메모리 누수(Memory Leak)와 다름없습니다.,FALSE,,
+Book 5-16,"Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",네가 습관적으로 품는 생각이 어떠한가에 따라 너의 마음의 성품도 그와 같아진다. 영혼은 생각의 빛깔로 물들기 때문이다.,"[染色(염색) · 習慣(습관)]
+• 染(물들 염): 氵(물 수) + 九(아홉 구, 여러 번 반복) + 木(나무 목, 염료 식물) → 천을 식물성 물감 물에 아홉 번 반복해 담가 색이 깊숙이 배어들게 하는 3D 공정 이미지
+• 習(익힐 습): 羽(깃 우) + 白(흰 백/스스로 자) → 어린 새가 날갯짓을 수없이 반복해 비행을 몸에 새기는 모습
+• 慣(익숙할 관): 忄(마음 심) + 貫(꿸 관, 동전을 실에 꿴 모양) → 반복된 행동이 마음속에 하나의 단단한 줄로 꿰어져 자동화된 상태","• habitual (습관적인): 라틴어 habere(가지다, 지니다)에서 유래 → 일시적 방문객이 아니라 내가 늘 '몸에 지니고 다니는' 상태 (have, habit과 동원)
+• character (성품/인격): 그리스어 kharassein(날카로운 도구로 새기다, 각인하다) → 반복된 생각이 영혼의 표면에 깊이 파고들어 새겨진 각인","머신러닝 모델의 가중치(Weights)는 어떤 학습 데이터(생각)를 반복 주입하느냐에 따라 결정됩니다. 부정적이고 산만한 입력 데이터를 계속 파인튜닝(Fine-tuning)하면 모델 전체의 출력 성향(Character)이 오염되듯, 매일의 생각은 영혼의 파라미터를 업데이트하는 학습 파이프라인입니다.",FALSE,,
+Book 5-20,The mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act; and that which is an obstacle on the road helps us on this road.,"마음은 자신의 활동을 가로막는 모든 방해물을 오히려 도움으로 전환하고 변화시킨다. 그리하여 행동을 방해하는 것이 행동을 촉진하는 힘이 되고, 길 위의 장애물이 곧 우리가 나아가는 길이 된다.","[轉禍爲福(전화위복) · 障碍(장애)]
+• 轉(구를 전): 車(수레 거) + 專(돌릴 전) → 수레바퀴가 축을 중심으로 180도 회전하며 방향을 완전히 바꾸는 3D 회전 이미지
+• 障(가로막을 장): 阝(언덕 부) + 章(무늬/높을 장) → 앞을 가로막고 서 있는 높은 언덕 벽
+• 碍(거리낄 애): 石(돌 석) + 得(얻을 득의 변형) → 길 한가운데 놓인 바위가 발걸음을 멈추게 하지만, 딛고 올라서면 디딤돌이 되는 형상","• obstacle (장애물): ob-(맞서서, 앞을 가로막아) + stare(서다) → 내 앞길을 정면으로 가로막고 서 있는 구조물 (stand, static과 동원)
+• convert (전환하다): com-(완전히) + vertere(돌리다, 방향을 틀다) → 에너지의 흐름을 완전히 반대 방향이나 유익한 쪽으로 돌려세우는 동작 (reverse, version과 같은 어근)",장애물을 길로 바꾸는 것은 장애 리포트(Incident Post-mortem)를 시스템 아키텍처를 강화하는 카오스 엔지니어링(Chaos Engineering) 테스트 케이스로 편입하는 것과 같습니다. 예외(Exception)를 버리지 않고 `catch` 블록에서 더 강력한 복구 로직과 학습 데이터로 변환(Adapter 패턴)하는 탄력적(Antifragile) 설계입니다.,FALSE,,
+Book 6-2,"Let it make no difference to thee whether thou art cold or warm, if thou art doing thy duty; and whether thou art drowsy or satisfied with sleep; and whether ill-spoken of or praised; and whether dying or doing something else.","네가 마땅히 해야 할 의무를 다하고 있다면, 춥든 덥든, 졸리든 잠을 푹 잤든, 비난을 받든 칭찬을 받든, 심지어 죽어가고 있든 다른 일을 하고 있든 아무런 차이가 없게 하라.","[義務(의무) · 超然(초연)]
+• 義(옳을 의): 羊(양 양, 온전하고 선한 희생) + 我(나 아, 무기/자아) → 자아 위에 옳고 선한 기준을 높이 올려놓은 입체 조형
+• 務(힘쓸 무): 矛(창 모) + 攵(칠 복) + 力(힘 력) → 목표를 향해 온 힘을 쏟아부어 끝까지 밀고 나가는 모습
+• 超(뛰어넘을 초): 走(달릴 주) + 召(부를 소) → 눈앞의 작은 조건과 경계를 훌쩍 뛰어넘어 높은 시야에 서는 이미지","• duty (의무): 고대 프랑스어 deu(빚진 것) ← 라틴어 debere(빚지다) → 내가 존재함으로써 세상에 마땅히 갚아야 할 책임 (due, debt와 같은 어원)
+• difference (차이): dis-(떨어져) + ferre(나르다) → 두 가지를 서로 다른 쪽으로 갈라놓는 거리감 (transfer, refer와 동원)","환경 조건(춥다/덥다, 칭찬/비난)에 상관없이 동일한 의무를 수행하는 것은 OS나 하드웨어 환경에 구애받지 않고 어디서나 똑같이 실행되는 컨테이너(Docker)와 같습니다. 외부 환경변수(Env)의 변동에도 핵심 비즈니스 로직의 결정론적(Deterministic) 동작을 보장하는 이식성 높은 설계입니다.",FALSE,,
+Book 6-6,The best way of avenging thyself is not to become like the wrong doer.,스스로를 복수하는 가장 훌륭한 방법은 잘못을 저지른 자와 닮지 않는 것이다.,"[自尊(자존) · 淸廉(청렴)]
+• 自(스스로 자): 사람 얼굴 한가운데 코를 본뜬 상형 → 흔들리지 않는 '나'의 중심축
+• 尊(높을 존): 酋(술독 유) + 寸(두 손) → 귀한 술잔을 두 손으로 공손히 받들어 올리듯 자신의 격을 스스로 지키는 3D 이미지
+• 淸(맑을 청): 氵(물 수) + 靑(푸를 청) → 탁한 물이 섞여 들어와도 스스로 맑고 투명한 본성을 유지하는 상태","• avenge (복수하다/응징하다): ad-(~에게) + vindicare(권리를 주장하다, 정의를 세우다) → 단순한 앙갚음이 아니라 훼손된 정의와 품격을 되찾는 행위 (vindicate와 동원)",상대의 악의에 똑같이 악의로 맞서는 것은 감염된 노드와 동일한 악성 코드를 내 서버에도 복제해 실행하는 꼴입니다. 최고의 방어이자 반격은 오염을 전파받지 않고 내 시스템의 무결성(Integrity)과 클린 코드 상태를 끝까지 유지하는 격리(Isolation) 전략입니다.,FALSE,,
+Book 6-15,"Some things are hurrying into existence, and others are hurrying out of it; and of that which is coming into existence part is already extinguished. Motions and changes are continually renewing the world, just as the uninterrupted course of time is always renewing the infinite duration of ages.","어떤 것들은 서둘러 존재 속으로 들어오고 있고, 다른 것들은 서둘러 존재 밖으로 빠져나가고 있다. 지금 생겨나고 있는 것조차 그 일부는 이미 꺼져가고 있다. 끊임없는 시간의 흐름이 영원한 세월을 늘 새롭게 하듯, 움직임과 변화는 이 세계를 끊임없이 새롭게 한다.","[無常(무상) · 循環(순환)]
+• 無(없을 무): 울창한 숲이 불타 사라진 뒤 텅 빈 자리 → 고정불변한 실체가 영원히 머물지 않음
+• 常(항상 상): 尚(높을 상) + 巾(수건 건, 깃발) → 변함없이 고정되어 있는 상태. '無常'은 모든 것이 흐름 속에 있음을 뜻함
+• 循(돌 순): 彳(걸을 척) + 盾(방패 순, 따라감) → 정해진 궤도를 따라 부드럽게 걸어가는 모습
+• 環(고리 환): 王(구슬 옥) + 瞏(둥글게 감싼 모양) → 시작과 끝이 맞물려 끝없이 회전하는 3D 토러스(고리) 구조","• extinguish (꺼뜨리다/소멸하다): ex-(완전히) + stinguere(불을 끄다, 찌르다) → 타오르던 불꽃이 사그라들어 연기로 사라지는 이미지 (distinct, instinct와 같은 어근)
+• renew (새롭게 하다): re-(다시) + new(새로운) → 낡은 껍질을 벗고 신선한 상태로 계속 갱신되는 순환","세계의 끊임없는 생성과 소멸은 거대한 이벤트 스트림(Event Stream)과 가비지 컬렉터(Garbage Collector)가 실시간으로 돌아가는 런타임 환경과 같습니다. 메모리에 영원히 고정된 객체는 없으며, 낡은 객체가 해제(Free)되어야 새로운 객체가 할당(Alloc)되어 전체 시스템이 멈추지 않고 갱신됩니다.",FALSE,,
+Book 6-22,"I do my duty: other things trouble me not; for they are either things without life, or things without reason, or things that have rambled and know not the way.","나는 나의 의무를 다한다. 그 밖의 것들은 나를 괴롭히지 못한다. 그것들은 생명이 없거나, 이성이 없거나, 길을 잃고 헤매는 것들일 뿐이기 때문이다.","[專心(전심) · 境界(경계)]
+• 境(지경 경): 土(흙 토) + 竟(마칠 경, 음악이 끝나는 지점) → 내가 책임져야 할 땅의 끝선을 정확히 그어놓은 3D 경계선
+• 界(경계 계): 田(밭 전) + 介(낄 개, 사이에 서서 나눔) → 밭과 밭 사이에 둑을 세워 내 영역과 남의 영역을 분명히 가르는 모습","• trouble (괴롭히다/소란): 라틴어 turba(혼잡한 군중, 소용돌이)에서 유래 → 고요한 내 영역 안으로 시끄러운 군중이 밀려들어 뒤섞이는 이미지 (disturb, turbulent와 동원)
+• ramble (정처 없이 헤매다): 중세 영어 romblen(이리저리 돌아다니다) → 명확한 목적지나 좌표 없이 방황하는 궤적",객체지향 설계의 단일 책임 원칙(SRP)이자 캡슐화(Encapsulation)입니다. 내 모듈은 자신이 맡은 인터페이스(`doMyDuty()`)만 완벽히 수행하면 됩니다. 외부 모듈의 내부 구현이나 잘못된 상태(길을 잃은 객체)에 강결합(Tight Coupling)되지 않고 명확한 경계(Bounded Context)를 지키는 설계입니다.,FALSE,,
+Book 6-30,"Take care not to be made into a Caesar, not to be dyed with this dye; for such things happen. Keep thyself then simple, good, pure, serious, free from affectation, a friend of justice, a worshipper of the gods, kind, affectionate, strenuous in all proper acts.","카이사르(권력에 취한 황제)처럼 변질되지 않도록, 그런 물감에 물들지 않도록 조심하라. 그런 일은 흔히 일어나기 때문이다. 그러니 너 자신을 소박하고, 선하고, 순수하고, 진지하며, 꾸밈없고, 정의의 벗이며, 경건하고, 친절하고, 다정하며, 마땅히 해야 할 모든 일에 힘쓰는 사람으로 지켜라.","[素朴(소박) · 純粹(순수)]
+• 素(본디/흴 소): 垂(드리울 수) + 糸(실 사) → 염색하지 않고 자연 그대로 드리워진 하얀 명주실의 질감 이미지
+• 朴(질박할 박): 木(나무 목) + 卜(갈라진 껍질) → 깎거나 칠하지 않은 통나무 원목 그대로의 단단함
+• 純(순수할 순): 糸(실 사) + 屯(싹이 뭉침) → 잡실 하나 섞이지 않은 단일 원사
+• 粹(순수할 수): 米(쌀 미) + 卒(마칠 졸) → 쭉정이를 모두 골라내고 알곡만 남긴 상태","• simple (소박한/단순한): 라틴어 sim-(하나) + plicare(접다) → 여러 겹으로 복잡하게 접어 숨긴 것이 없이 '한 겹으로' 투명하게 펼쳐진 상태 (complex '함께 접힌'의 반대)
+• affectation (꾸밈/가식): ad-(~쪽으로) + facere(만들다) → 본래의 내가 아닌 가짜 모습을 억지로 만들어 붙이는 행위","권력(루트 권한, Admin)을 가졌다고 코드에 예외 특권이나 편법(Backdoor)을 넣지 않는 것입니다. 최고 권한 계정일수록 최소 권한 원칙(Principle of Least Privilege)과 순수 함수(Pure Function)처럼 부작용(Side Effect) 없는 투명한 상태를 유지해야 시스템 전체가 부패하지 않습니다.",FALSE,,
+Book 7-9,"All things are implicated with one another, and the bond is holy; and there is hardly anything unconnected with any other thing.","모든 것은 서로 얽혀 있으며, 그 유대는 신성하다. 다른 것과 연결되어 있지 않은 것은 거의 아무것도 없다.","[連結(연결) · 調和(조화)]
+• 連(이을 연): 辶(쉬엄쉬엄 갈 착) + 車(수레 거) → 수레들이 길 위에서 앞뒤로 끊어지지 않고 이어져 달리는 3D 행렬 이미지
+• 結(맺을 결): 糸(실 사) + 吉(길할 길) → 실을 단단히 묶어 흩어지지 않는 아름다운 매듭을 짓는 모습
+• 調(고를 조): 言(말씀 언) + 周(두루 주) → 악기의 여러 줄이 두루 어우러져 하나의 화음을 이루는 상태","• implicate (얽혀 있다/함축하다): in-(안으로) + plicare(접다, 엮다) → 여러 가닥이 하나의 직물처럼 안쪽으로 촘촘히 엮여 있는 구조 (imply, explicit과 같은 어근)
+• bond (유대/결속): 고대 노르드어 band(묶는 끈) → 흩어진 개체들을 하나로 단단히 붙들어 매는 연결 고리 (bind, bundle과 동원)","세상은 고립된 단독 스크립트가 아니라 모든 노드가 간선(Edge)으로 이어진 거대한 분산 그래프(Distributed Graph)이자 생태계입니다. 한 노드의 변화가 네트워크 전체의 상태에 파급되므로, 내 서비스만 최적화하는 것이 아니라 전체 시스템의 조화와 프로토콜을 존중하며 설계해야 합니다.",FALSE,,
+Book 7-22,"It is peculiar to man to love even those who do wrong. And this happens, if when they do wrong it occurs to thee that they are kinsmen, and that they do wrong through ignorance and unintentionally, and that soon both of you will die.","잘못을 저지르는 자들마저 사랑하는 것은 인간만의 고유한 특성이다. 그들이 잘못을 저지를 때, 그들도 너와 같은 동족이며 무지와 비의도적인 착각으로 잘못을 저지른 것이고, 머지않아 너와 그들 모두 죽게 되리라는 사실을 떠올린다면 그런 사랑이 가능해진다.","[憐憫(연민) · 同族(동족)]
+• 憐(불쌍히 여길 련): 忄(마음 심) + 粦(도깨비불 린, 어둠 속 작은 빛) → 어둠 속에서 헤매는 이에게 마음의 작은 불빛을 비춰주는 3D 이미지
+• 憫(불쌍히 여길 민): 忄(마음 심) + 閔(문 안에서 슬퍼함) → 타인의 아픔을 내 집 안의 일처럼 함께 느끼는 마음
+• 同(같을 동): 冂(덮개) + 一 + 口(입) → 하나의 지붕 아래 같은 호흡과 말을 나누는 공동체","• peculiar (고유한/특유한): 라틴어 peculium(개인 소유 재산, 가축)에서 유래 → 다른 존재에게는 없고 오직 인간만이 소유한 고유한 보물 같은 특성
+• unintentional (비의도적인): un-(아니다) + in-(~쪽으로) + tendere(팽팽히 당기다) → 활시위를 일부러 악의 쪽으로 겨누어 당긴 것이 아니라 과녁을 빗나간 상태 (intend, tension과 동원)","악의적 공격(Malicious Attack)으로 보이는 많은 행동이 사실은 오작동하는 클라이언트나 잘못된 설정(Misconfiguration)에서 비롯됩니다. 같은 클러스터 안에서 언젠가 함께 종료될(TTL이 유한한) 동료 노드라고 생각하면, 무작정 차단하고 저주하기보다 관용적인 오류 복구와 안내를 제공하게 됩니다.",FALSE,,
+Book 7-59,"Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.","네 안을 들여다보라. 네 안에는 선의 샘물이 있으며, 네가 끊임없이 파내기만 한다면 그 샘물은 영원히 솟아오를 것이다.","[源泉(원천)]
+• 源(근원 원): 氵(물 수) + 原(언덕 원: 厂 절벽 아래 + 泉 샘물) → 거대한 절벽 바위 틈에서 맑은 지하수가 끝없이 터져 나오는 3D 지형 이미지
+• 泉(샘 천): 白(흰 백, 맑게 빛나는 물방울) + 水(물 수) → 땅속 깊은 곳에서 하얗게 반짝이며 솟구쳐 흐르는 샘물의 상형","• fountain (샘/원천): 라틴어 fons/fontis(샘, 근원)에서 유래 → 외부에서 퍼 나르는 저수지가 아니라 내부 압력으로 스스로 솟구치는 지점 (font '글꼴의 주조 원천'과 같은 어원)","외부 인정이나 자극에 의존하는 것은 매번 외부 API를 폴링(Polling)하다 장애가 나면 멈추는 구조입니다. 반면 내면의 샘을 파는 것은 스스로 값을 무한히 생성하는 지연 평가 제너레이터(Lazy Generator / Infinite Stream)를 내부 모듈로 구축하는 것과 같아, 외부 의존성 없이도 계속 양질의 에너지를 공급합니다.",FALSE,,
+Book 8-7,"Every nature is contented with itself when it goes on its way well; and a rational nature goes on its way well, when in its thoughts it assents to nothing false or uncertain, and when it directs its movements to social acts only.","모든 본성은 자신의 길을 바르게 나아갈 때 스스로 만족한다. 그리고 이성적 본성은 생각 속에서 거짓되거나 불확실한 것에 동의하지 않고, 자신의 모든 움직임을 오직 공동체를 위한 행동으로만 향하게 할 때 자신의 길을 바르게 나아간다.","[理性(이성) · 自足(자족)]
+• 理(다스릴/이치 리): 王(구슬 옥) + 里(마을 리, 밭과 흙의 결) → 옥돌 속에 숨어 있는 자연스러운 결을 따라 정교하게 다듬는 3D 세공 이미지
+• 自(스스로 자) + 足(발/넉넉할 족): 발이 땅에 딛고 서서 더 바랄 것 없이 꽉 차 있는 충족감","• content (만족한): com-(함께) + tenere(붙들다, 담다) → 밖으로 넘치거나 모자람 없이 내 그릇 안에 온전히 담겨 평온한 상태 (contain, retain과 같은 어근)
+• assent (동의하다): ad-(~쪽으로) + sentire(느끼다, 판단하다) → 어떤 명제에 대해 내 이성의 방향을 맞춰 고개를 끄덕이는 행위 (sense, consensus와 동원)",거짓이나 불확실한 생각에 동의하지 않는 것은 입력 단계에서 엄격한 스키마 검증(Strict Type & Schema Validation)을 통과한 데이터만 상태에 반영하는 것과 같습니다. 유효성 검사를 통과한 정합성 있는 데이터만 처리하면 시스템은 오류 없이 안정적인 자족 상태(Healthy State)를 유지합니다.,FALSE,,
+Book 8-36,"Do not disturb thyself by thinking of the whole of thy life. Let not thy thoughts at once embrace all the various troubles which thou mayest expect to befall thee: but on every occasion ask thyself, What is there in this which is intolerable and past bearing?",인생 전체를 한꺼번에 떠올리며 스스로를 어지럽히지 마라. 앞으로 닥칠지도 모를 온갖 고난들을 단번에 머릿속에 끌어안지 마라. 대신 매 상황마다 스스로에게 물어라. '지금 이 일 자체에 도저히 견딜 수 없고 감당하지 못할 무엇이 있는가?',"[分割(분할) · 堪耐(감내)]
+• 分(나눌 분): 八(갈라짐) + 刀(칼 도) → 거대한 덩어리를 다루기 쉬운 작은 조각으로 칼같이 나누는 3D 이미지
+• 割(벨 할): 害(덮개 아래 쪼갬) + 刂(칼 도) → 막연한 불안을 구체적 단위로 깔끔하게 절단하는 모습
+• 堪(견딜 감): 土(흙 토) + 甚(심할 심) → 깊은 흙 지반이 무거운 하중을 묵묵히 버텨내는 모습
+• 耐(견딜 내): 而(수염, 얼굴) + 寸(손/법도) → 압박 속에서도 무너지지 않고 버티는 탄성력","• embrace (끌어안다): em-(안으로) + brachium(팔, 라틴어) → 두 팔을 벌려 아직 오지도 않은 온갖 걱정을 한꺼번에 품 안으로 끌어들이는 동작 (bracelet과 동원)
+• intolerable (견딜 수 없는): in-(아니다) + tolerare(짊어지고 버티다, 라틴어) → 어깨에 짊어지고 걸어갈 수 없는 무게 (tolerate와 같은 어근)",인생 전체의 문제를 한 번에 머릿속에 로드하려는 것은 수 테라바이트 파일을 `readAll()`로 한꺼번에 RAM에 올려 OutOfMemoryError(OOM)를 일으키는 것과 같습니다. 스트리밍(Streaming)이나 분할 정복(Divide and Conquer)처럼 지금 눈앞의 청크(Chunk) 하나만 처리하면 어떤 문제도 충분히 감당할 수 있습니다.,FALSE,,
+Book 8-47,"If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.","만약 어떤 외부의 일 때문에 고통스럽다면, 너를 괴롭히는 것은 그 사건 자체가 아니라 그것에 대한 너 자신의 판단이다. 그리고 그 판단을 지금 당장 지워버릴 힘은 바로 네 안에 있다.","[判斷(판단) · 覺醒(각성)]
+• 判(가를 판): 半(반 반, 소를 반으로 가름) + 刂(칼 도) → 섞여 있는 사실과 해석을 칼로 정확히 반으로 가르는 3D 단면 이미지
+• 斷(끊을 단): 㡭(실타래) + 斤(도끼 근) → 엉켜 있는 불필요한 집착의 실타래를 도끼로 단번에 끊어내는 모습
+• 覺(깨달을 각): 𦥯(양손으로 장막을 걷음) + 見(볼 견) → 눈앞을 가리던 착각의 커튼을 걷어내고 실체를 직시하는 모습
+• 醒(깰 성): 酉(술병 유) + 星(별 성) → 취기(감정의 혼탁함)가 가시고 밤하늘의 별처럼 정신이 또렷하게 맑아지는 이미지","• disturb (교란하다): dis-(사방으로 흩어짐) + turbare(소용돌이치게 하다, 라틴어 turba '군중/혼란') → 고요한 수면을 휘저어 소용돌이로 만드는 이미지 (turbulence '난기류'와 동원)
+• judgment (판단): 라틴어 jus(법) + dicere(말하다) → 사실 위에 스스로 '법적 선고'를 내려 의미를 확정 짓는 행위","외부 사건은 그저 원시 이벤트 페이로드(Raw Event Payload)일 뿐이며, 고통은 우리 머릿속 파서(Parser)가 그 페이로드에 `severity: CRITICAL` 태그를 잘못 매핑했을 때 발생합니다. 이벤트 자체는 바꿀 수 없지만, 미들웨어의 판단 필터(Interceptor)를 지금 즉시 수정하거나 캐시를 `clear()` 할 루트 권한은 오직 나에게 있습니다.",FALSE,,
+Book 9-1,"He who acts unjustly acts impiously. For since the universal nature has made rational animals for the sake of one another to help one another according to their deserts, but in no way to injure one another, he who transgresses her will is clearly guilty of impiety.","부당하게 행동하는 자는 불경하게 행동하는 것이다. 우주의 자연은 이성적 존재들이 서로의 몫에 따라 돕고 결코 해치지 않도록 서로를 위해 만들었으므로, 자연의 뜻을 어기는 자는 명백히 불경의 죄를 짓는 것이다.","[正義(정의) · 互惠(호혜)]
+• 正(바를 정): 一(목표선/성벽) + 止(발 지) → 발걸음이 빗나가지 않고 바른 기준선을 향해 정확히 나아가는 3D 직진 이미지
+• 互(서로 호): 두 개의 갈고리가 서로 맞물려 지탱하는 상형 → 한쪽이 무너지면 같이 무너지고, 맞잡으면 단단해지는 구조
+• 惠(은혜 혜): 叀(실패/마음을 모음) + 心(마음 심) → 정성을 모아 상대에게 유익을 건네는 따뜻한 마음","• transgress (어기다/선을 넘다): trans-(가로질러, 넘어서) + gradi(걷다, 발걸음) → 서로 지키기로 한 약속의 경계선을 발로 넘어버리는 물리적 이미지 (grade, progress와 동원)
+• injure (해치다): in-(아니다) + jus/juris(법, 정의) → 정당한 권리와 질서를 깨뜨려 상처를 입히는 행위 (justice, jury와 같은 어근)",분산 시스템에서 모든 노드가 합의된 프로토콜(Consensus Protocol)을 지켜야 전체 네트워크가 살아남습니다. 자기 이득만 챙기려 규칙을 어기는(transgress) 비잔틴 노드(Byzantine Fault)는 결국 자신이 속한 클러스터 전체의 신뢰와 생존을 훼손하는 행위입니다.,FALSE,,
+Book 9-42,"When thou art offended with any man's shameless conduct, immediately ask thyself, Is it possible, then, that shameless men should not be in the world? It is not possible. Do not then require what is impossible.",어떤 사람의 뻔뻔한 행동에 불쾌해질 때면 즉시 스스로에게 물어라. '그렇다면 이 세상에 뻔뻔한 사람이 아예 존재하지 않는 것이 가능한가?' 그것은 불가능하다. 그러니 불가능한 것을 요구하지 마라.,"[現實(현실) · 受容(수용)]
+• 實(열매/실제 실): 宀(집 면) + 貫(꿴 재물 관) → 지붕 아래 실제로 가득 채워져 손에 잡히는 단단한 현실
+• 受(받을 수): 爫(위에서 건네는 손) + 冖(물건) + 又(아래에서 받는 손) → 있는 그대로의 사실을 거부감 없이 두 손으로 받아들이는 3D 이미지","• offend (불쾌하게 하다/부딪치다): ob-(맞서서) + fendere(치다, 부딪치다) → 내 기대라는 벽에 상대의 행동이 정면으로 '쾅' 부딪치는 물리적 충돌 (defend와 동원)
+• require (요구하다): re-(다시/강하게) + quaerere(찾다, 묻다) → 세상에 없는 스펙을 억지로 찾아내라고 다그치는 동작 (query, acquire와 같은 어근)",인터넷에 악성 봇이나 잘못된 요청이 전혀 없기를 바라는 것은 불가능한 전제(Invalid Assumption)입니다. 현실의 프로덕션 환경에는 반드시 엣지 케이스와 비정상 입력이 존재한다는 사실을 스펙으로 수용(Accept)하고 방어적 프로그래밍(Defensive Programming)을 짜야 마음이 편해집니다.,FALSE,,
+Book 10-16,"No longer talk at all about the kind of man that a good man ought to be, but be such.",좋은 사람이 어떤 사람이어야 하는지에 대해 더 이상 말로 논하지 마라. 그냥 그런 사람이 되어라.,"[實踐(실천) · 體現(체현)]
+• 實(실제 실) + 踐(밟을 천): 足(발 족) + 戋(창 둘, 얕게 디딤) → 머릿속 이론이 아니라 두 발로 직접 땅을 밟고 걸어 나가는 3D 실행 이미지
+• 體(몸 체): 骨(뼈 골) + 豊(풍성할 풍) → 생각에 뼈대와 살을 붙여 살아 움직이는 실체로 만들어냄","• ought (마땅히 ~해야 한다): 고대 영어 agan(소유하다, 빚지다)의 과거형 → '해야 한다'는 말은 아직 갚지 않은 빚(owe)일 뿐, 실제 행동으로 갚아야 비로소 완료됨","끝없이 아키텍처 회의만 하고 문서(Spec)만 고치는 것은 아무 가치도 전달하지 못하는 분석 마비(Analysis Paralysis)입니다. 'Talk is cheap. Show me the code.'라는 격언처럼, 좋은 사람이 무엇인지 토론을 멈추고 지금 당장 실행 가능한 코드(행동)로 프로덕션에 배포하라는 메시지입니다.",FALSE,,
+Book 11-8,A branch cut off from the adjacent branch must of necessity be cut off from the whole tree also. So too a man when he is separated from another man has fallen off from the whole social community.,이웃한 가지에서 잘려 나간 가지는 필연적으로 나무 전체에서도 잘려 나갈 수밖에 없다. 마찬가지로 다른 사람과 단절된 인간 역시 전체 사회 공동체에서 떨어져 나간 것이다.,"[共同體(공동체) · 斷絕(단절)]
+• 共(함께 공): 두 손(廾)이 하나의 물건을 같이 떠받들고 있는 상형 → 서로의 무게를 나누어 드는 협력의 3D 구조
+• 斷(끊을 단) + 絕(끊을 절): 糸(실 사) + 刀(칼 도) + 巴(무릎 꿇은 사람) → 이어져 있던 생명줄 같은 실을 칼로 싹둑 끊어내는 단절 이미지","• adjacent (인접한): ad-(~옆에) + jacere(놓여 있다, 눕다) → 바로 옆에 나란히 기대어 놓여 있는 물리적 거리
+• community (공동체): com-(함께) + munis(의무, 선물을 나누는) → 서로 의무와 선물을 주고받으며 살아가는 연결망 (communicate, common과 같은 어근)","트리(Tree) 자료구조에서 인접한 부모·형제 노드와의 포인터 연결을 끊어버리면, 그 서브트리(Subtree)는 전체 루트(Root)와 단절되어 고아 노드(Orphan Node)가 되고 결국 가비지 컬렉션의 대상이 됩니다. 미움으로 이웃과의 연결을 끊는 것은 곧 스스로를 전체 생태계에서 고립시키는 일입니다.",FALSE,,
+Book 12-4,"I have often wondered how it is that every man loves himself more than all the rest of men, but yet sets less value on his own opinion of himself than on the opinion of others.","나는 종종 의아하게 생각해 왔다. 모든 인간이 세상의 다른 누구보다도 자기 자신을 더 사랑하면서도, 어째서 자기 자신에 대한 스스로의 평가보다 남들의 평가에 더 큰 가치를 두는 것일까?","[主體性(주체성) · 自尊心(자존심)]
+• 主(주인 주): 촛대 위에서 타오르는 심지(丶)의 상형 → 어둠 속에서 중심을 잡고 스스로 빛을 내는 기준점
+• 價(값 가): 亻(사람 인) + 賈(장사 고, 값을 매김) → 사물의 진짜 가치를 저울질해 판별하는 시선
+• 評(평할 평): 言(말씀 언) + 平(평평할 평) → 말로 저울의 수평을 맞추는 행위. 남의 저울이 아니라 내 저울이 중심이어야 함","• value (가치): 라틴어 valere(강하다, 건강하다, 값어치가 있다)에서 유래 → 외부의 박수가 아니라 내면의 단단한 힘에서 나오는 진가 (valid, valor와 같은 어근)
+• wonder (의아해하다/경탄하다): 고대 영어 wundor → 당연하게 여기던 모순을 한 발 떨어져 낯설게 바라보는 철학적 시선","자신의 핵심 DB(자기 평가)가 가장 신뢰할 수 있는 단일 진실 공급원(Single Source of Truth, SSOT)이어야 하는데, 검증되지 않은 외부 서드파티 캐시(타인의 시선)의 응답을 더 우선시하는 잘못된 데이터 우선순위 설계입니다. 권한(Authority)을 외부 평가가 아닌 자신의 이성적 기준에 두어야 시스템이 흔들리지 않습니다.",FALSE,,

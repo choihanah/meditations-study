@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>명상록 4D 학습 — Meditations</title>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --surface: #141a23;
+      --surface-2: #1b2330;
+      --surface-locked: #11161f;
+      --border: #263042;
+      --text: #e7ecf4;
+      --text-soft: #9aa7bc;
+      --text-muted: #6c7a90;
+      --accent: #d8ae5e;
+      --accent-soft: rgba(216, 174, 94, 0.14);
+      --green: #4ec486;
+      --green-soft: rgba(78, 196, 134, 0.16);
+      --blue: #63a4ff;
+      --purple: #b18cff;
+      --cyan: #52d1dc;
+      --danger: #f06c75;
+      --radius: 14px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 540px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+    }
+
+    /* ── Header ── */
+    .header {
+      flex-shrink: 0;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: rgba(12, 16, 22, 0.94);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .sync-pill.online {
+      color: var(--green);
+      border-color: rgba(78, 196, 134, 0.35);
+      background: var(--green-soft);
+    }
+
+    .sync-pill.syncing {
+      color: var(--accent);
+      border-color: rgba(216, 174, 94, 0.4);
+      background: var(--accent-soft);
+    }
+
+    .sync-pill.offline {
+      color: var(--danger);
+      border-color: rgba(240, 108, 117, 0.35);
+      background: rgba(240, 108, 117, 0.12);
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 10px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-select {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .toggle-chip {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .toggle-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Main Scrollable Study Area ── */
+    .study-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .verse-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .verse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .done-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .verse-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* English Original Card (Always Open) */
+    .en-card {
+      background: linear-gradient(160deg, #171e2a 0%, #121721 100%);
+      border: 1px solid rgba(216, 174, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .en-text {
+      font-family: Georgia, "Times New Roman", "AppleMyungjo", serif;
+      font-size: 17px;
+      line-height: 1.68;
+      color: #f4f7fb;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Tap-to-Reveal Banner */
+    .reveal-cta {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(216, 174, 94, 0.45);
+      background: rgba(216, 174, 94, 0.08);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease;
+    }
+
+    .reveal-cta:active {
+      background: rgba(216, 174, 94, 0.18);
+    }
+
+    .reveal-cta.all-open {
+      border-style: solid;
+      border-color: rgba(78, 196, 134, 0.35);
+      background: rgba(78, 196, 134, 0.08);
+      color: var(--green);
+    }
+
+    /* 4 Learning Layer Cards */
+    .layer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .layer-card:active {
+      transform: scale(0.99);
+    }
+
+    .layer-card.locked {
+      background: var(--surface-locked);
+      border-color: #1f2735;
+    }
+
+    .layer-card.next-up {
+      border-color: rgba(216, 174, 94, 0.55);
+      box-shadow: 0 0 0 1px rgba(216, 174, 94, 0.15);
+    }
+
+    .layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .layer-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .layer-card[data-step="1"] .layer-title { color: #f1c46b; }
+    .layer-card[data-step="2"] .layer-title { color: var(--purple); }
+    .layer-card[data-step="3"] .layer-title { color: var(--blue); }
+    .layer-card[data-step="4"] .layer-title { color: var(--cyan); }
+
+    .layer-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .layer-card.next-up .layer-status {
+      color: var(--accent);
+    }
+
+    .layer-body {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .layer-card.locked .layer-body {
+      max-height: 22px;
+      overflow: hidden;
+      filter: blur(6px);
+      opacity: 0.25;
+      user-select: none;
+      margin-top: 6px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── Bottom Fixed Dock ── */
+    .dock {
+      flex-shrink: 0;
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      background: rgba(16, 21, 30, 0.98);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 10;
+    }
+
+    .note-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .note-input {
+      flex: 1;
+      height: 38px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent);
+    }
+
+    .note-save-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .note-save-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .done-btn {
+      background: var(--surface-2);
+      border-color: rgba(216, 174, 94, 0.45);
+      color: var(--accent);
+    }
+
+    .done-btn.completed {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(118px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(24, 32, 46, 0.96);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Settings Modal ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-soft);
+    }
+
+    .modal input {
+      width: 100%;
+      height: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 11px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #11161f;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-title">🏛️ 명상록 4D</span>
+          <span id="syncPill" class="sync-pill">로컬 데모</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="refreshBtn" class="icon-btn" type="button" title="시트 새로고침">↻</button>
+          <button id="settingsBtn" class="icon-btn" type="button">⚙ 설정</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressLabel" class="progress-label">완료 0 / 0절</span>
+      </div>
+
+      <div class="controls-row">
+        <select id="jumpSelect" class="jump-select" aria-label="특정 절 점프"></select>
+        <button id="unstudiedToggle" class="toggle-chip" type="button">미학습만</button>
+      </div>
+    </header>
+
+    <!-- Scrollable 1-Section Study Canvas -->
+    <main id="studyScroll" class="study-scroll"></main>
+
+    <!-- Bottom Fixed Action Dock -->
+    <footer class="dock">
+      <div class="note-row">
+        <input
+          id="noteInput"
+          class="note-input"
+          type="text"
+          placeholder="한 줄 메모를 남기세요 (시트 & 로컬 자동 저장)"
+          autocomplete="off"
+        />
+        <button id="saveNoteBtn" class="note-save-btn" type="button">메모 저장</button>
+      </div>
+      <div class="nav-row">
+        <button id="prevBtn" class="nav-btn" type="button">◀ 이전 절</button>
+        <button id="doneBtn" class="nav-btn done-btn" type="button">✓ 학습 완료</button>
+        <button id="nextBtn" class="nav-btn" type="button">다음 절 ▶</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Google Sheets 연동 설정</h2>
+      <p>
+        Apps Script 웹 앱 배포 URL(<code>https://script.google.com/macros/s/.../exec</code>)을 입력하면
+        구글 시트의 전체 구절을 불러오고, 학습 완료 체크와 메모가 실시간으로 시트에 저장됩니다.<br />
+        URL을 비워두면 내장 샘플 5절 + 로컬 저장소(localStorage) 모드로 오프라인 학습이 가능합니다.
+      </p>
+      <input
+        id="apiUrlInput"
+        type="url"
+        placeholder="https://script.google.com/macros/s/.../exec"
+      />
+      <div class="modal-actions">
+        <button id="closeModalBtn" class="btn-secondary" type="button">닫기</button>
+        <button id="saveUrlBtn" class="btn-primary" type="button">저장 및 불러오기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ─────────────────────────────────────────────────────────────
+      // 1. 기본 설정 및 내장 샘플 데이터 (오프라인/URL 미설정 시 즉시 학습 가능)
+      // ─────────────────────────────────────────────────────────────
+      // 배포 시 아래 기본 URL에 본인 Apps Script URL을 직접 넣어두면 별도 설정 없이 바로 연결됩니다.
+      const DEFAULT_API_URL = "";
+
+      const STORAGE_KEYS = {
+        apiUrl: "meditations_api_url_v1",
+        progress: "meditations_local_progress_v1",
+        pendingSync: "meditations_pending_sync_v1",
+        lastId: "meditations_last_id_v1",
+        cachedItems: "meditations_cached_items_v1",
+      };
+
+      const DEMO_ITEMS = [
+        {
+          id: "Book 2-1",
+          en_text:
+            "Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil. But I who have seen the nature of the good that it is beautiful, and of the bad that it is ugly, and the nature of him who does wrong, that it is akin to me, can neither be injured by any of them, nor can I be angry with my kinsman, nor hate him.",
+          ko_trans:
+            "아침을 시작하며 스스로에게 말하라. '오늘 나는 참견쟁이, 배은망덕한 자, 오만한 자, 기만적인 자, 시기하는 자, 비사교적인 자를 만나게 될 것이다.' 그들이 그렇게 행동하는 것은 선과 악에 대한 무지 때문이다. 하지만 선의 본성이 아름답고 악의 본성이 추하며, 잘못을 저지르는 자 역시 나와 같은 본성을 지닌 동족임을 아는 나는 그들 누구에게도 해를 입지 않으며, 동족에게 분노하거나 그를 미워할 수 없다.",
+          hanja_breakdown:
+            "[不動心(부동심) · 寬容(관용)]\n" +
+            "• 不(아닐 부): 一(하늘/지평선) 아래 뿌리 내린 씨앗(씨방)이 땅을 뚫고 올라오다 막힌 모습 → '아니다/멈추다'의 단단한 차단막 이미지\n" +
+            "• 動(움직일 동): 重(무거울 중, 무거운 짐을 진 사람) + 力(힘 력, 쟁기/근육) → 무거운 물체를 힘으로 밀어 이동시키는 3D 역학 이미지\n" +
+            "• 心(마음 심): 심장의 좌우 심방·심실과 혈관 모양을 본뜬 상형자 → 몸 한가운데서 맥동하는 코어 엔진 이미지\n" +
+            "• 寬(너그러울 관): 宀(집 면, 넓은 지붕) + 莧(산양/풀, 뿔이 넓게 퍼진 모양) → 거대한 돔 지붕 아래 어떤 것도 넉넉히 품어주는 공간\n" +
+            "• 容(얼굴/담을 용): 宀(집 면) + 谷(골짜기 곡, 물이 흘러드는 깊은 계곡) → 지붕 아래 깊은 골짜기처럼 외부 충격을 흡수·수용하는 그릇",
+          eng_etymology:
+            "• ignorant (무지한): in-(아니다) + gnarus(알고 있는, 라틴어 gno- '알다') → 지식의 스위치가 꺼져 있는 상태(know, diagnose와 같은 어근)\n" +
+            "• arrogant (오만한): ad-(~쪽으로) + rogare(요구하다, 묻다) → 자기 것이 아닌 존경과 권리를 억지로 자기 쪽으로 끌어당겨 요구하는 모습",
+          system_analogy:
+            "아침에 악성 트래픽(무례함·오만함)을 미리 예상하는 것은 서버 시작 시 전역 예외 처리기(Global Exception Handler)와 Rate Limiter를 미리 등록해 두는 것과 같습니다. 잘못된 입력(Bad Request)이 들어왔다고 서버 프로세스가 화를 내며 크래시(Crash) 나지 않고, '아, 클라이언트 버그(무지)구나' 하고 우아하게 400 응답을 반환하며 시스템 안정성을 유지하는 설계입니다.",
+          completed: false,
+          study_date: "",
+          my_note: "",
+        },
+        {
+          id: "Book 4-3",
+          en_text:
+            "Men seek retreats for themselves, houses in the country, sea-shores, and mountains; and thou too art wont to desire such things very much. But this is altogether a mark of the most common sort of men, for it is in thy power whenever thou shalt choose to retire into thyself. For nowhere either with more quiet or more freedom from trouble does a man retire than into his own soul.",
+          ko_trans:
+            "사람들은 시골집, 바닷가, 산속 같은 피난처를 찾으며 너 역시 그런 곳을 몹시 갈망하곤 한다. 하지만 이는 지극히 평범한 사람들의 습성일 뿐이다. 네가 원하기만 하면 언제든 너 자신의 내면으로 물러날 수 있는 힘이 네 안에 있기 때문이다. 인간이 자신의 영혼보다 더 고요하고 번뇌에서 자유로운 피난처를 찾을 수 있는 곳은 어디에도 없다.",
+          hanja_breakdown:
+            "[內省(내성) · 靜謐(정밀)]\n" +
+            "• 內(안 내): 冂(멀 경 몸, 집의 외벽/경계선) + 入(들 입) → 외벽의 문을 통과해 안쪽 공간으로 깊숙이 걸어 들어가는 3D 진입 이미지\n" +
+            "• 省(살필 성): 少(적을 소, 눈썹/가늘게 뜸) + 目(눈 목) → 눈을 가늘게 뜨고 안쪽을 정밀하게 스캔하듯 들여다보는 모습\n" +
+            "• 靜(고요할 정): 靑(푸를 청, 맑고 깨끗함) + 爭(다툴 쟁, 위아래 손이 당기다 멈춘 균형) → 팽팽한 힘이 균형을 이루어 미동도 없이 맑게 고요한 상태\n" +
+            "• 謐(고요할 밀): 言(말씀 언) + 必(반드시 필, 말뚝/고정) + 皿(그릇 명) → 말과 소음이 그릇 안에 단단히 봉인되어 적막한 모습",
+          eng_etymology:
+            "• retreat (피난처/후퇴): re-(뒤로) + trahere(끌어당기다, 라틴어) → 소란한 전선에서 자신을 뒤로 끌어내어 안전한 기지로 되돌리는 동작(tractor, attract와 동원)\n" +
+            "• retire (물러나다): re-(뒤로) + tirer(당기다, 프랑스어) → 외부 세계에 걸려 있던 주의력의 밧줄을 내면 쪽으로 회수하는 이미지",
+          system_analogy:
+            "휴양지를 찾아다니는 것은 매번 외부 클라우드 리전을 옮겨 다니며 지연 시간(Latency)을 줄이려는 시도와 같습니다. 반면 내면으로의 후퇴는 네트워크 I/O를 타지 않고 초고속 로컬 인메모리 캐시(In-Memory Cache)나 샌드박스 격리 모드로 즉시 전환하는 것과 같아, 언제 어디서나 O(1) 비용으로 평온을 회복할 수 있습니다.",
+          completed: false,
+          study_date: "",
+          my_note: "",
+        },
+        {
+          id: "Book 5-1",
+          en_text:
+            "In the morning when thou risest unwillingly, let this thought be present—I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? Or have I been made for this, to lie in the bed-clothes and keep myself warm?",
+          ko_trans:
+            "아침에 일어나기 싫을 때는 이 생각을 떠올려라. '나는 인간으로서 해야 할 일을 하기 위해 일어나는 것이다.' 내가 존재하고 이 세상에 태어난 목적에 맞는 일을 하러 가는데 어찌 불만을 품을 수 있겠는가? 아니면 내가 이불 속에 누워 몸이나 따뜻하게 데우려고 만들어진 존재란 말인가?",
+          hanja_breakdown:
+            "[使命(사명) · 本分(본분)]\n" +
+            "• 使(부릴 사): 亻(사람 인) + 吏(벼슬아치 리, 붓/깃발을 든 관리) → 사명을 부여받아 현장으로 파견된 실행자 이미지\n" +
+            "• 命(목숨/명령 명): 亼(모을 집, 지붕/입) + 口(입 구) + 卩(병부 절, 무릎 꿇은 사람) → 하늘의 명령이 내려와 존재의 이유를 각인하는 모습\n" +
+            "• 本(근본 본): 木(나무 목) + 一(뿌리 위치를 표시한 한 획) → 나무의 땅속 뿌리 지점을 정확히 짚어낸 입체 단면도\n" +
+            "• 分(나눌 분): 八(여덟 팔, 양쪽으로 갈라짐) + 刀(칼 도) → 칼로 정확히 경계를 나누어 각자의 역할 몫을 할당하는 이미지",
+          eng_etymology:
+            "• exist (존재하다): ex-(바깥으로) + sistere(서다, 라틴어 stare) → 어둠이나 정지 상태에서 바깥으로 뚜렷이 '우뚝 서서 드러나는' 입체적 이미지\n" +
+            "• dissatisfied (불만족한): dis-(반대) + satis(충분한) + facere(만들다) → 그릇이 충분히 채워지지 않아 비어 있다고 느끼는 상태",
+          system_analogy:
+            "이불 속에 머물고 싶은 유혹은 프로세스가 CPU 작업을 거부하고 영구 Sleep(Idle) 상태에 머무르려는 것과 같습니다. 객체가 생성자(Constructor)를 통해 메모리에 할당된 이유는 정해진 인터페이스(`workOfHuman()`)를 실행하기 위함입니다. 목적 메서드를 호출하지 않는 인스턴스는 메모리 누수(Memory Leak)와 다름없습니다.",
+          completed: false,
+          study_date: "",
+          my_note: "",
+        },
+        {
+          id: "Book 7-59",
+          en_text:
+            "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
+          ko_trans:
+            "네 안을 들여다보라. 네 안에는 선의 샘물이 있으며, 네가 끊임없이 파내기만 한다면 그 샘물은 영원히 솟아오를 것이다.",
+          hanja_breakdown:
+            "[源泉(원천)]\n" +
+            "• 源(근원 원): 氵(물 수) + 原(언덕 원: 厂 절벽 아래 + 泉 샘물) → 거대한 절벽 바위 틈에서 맑은 지하수가 끝없이 터져 나오는 3D 지형 이미지\n" +
+            "• 泉(샘 천): 白(흰 백, 맑게 빛나는 물방울) + 水(물 수) → 땅속 깊은 곳에서 하얗게 반짝이며 솟구쳐 흐르는 샘물의 상형",
+          eng_etymology:
+            "• fountain (샘/원천): 라틴어 fons/fontis(샘, 근원)에서 유래 → 외부에서 퍼 나르는 저수지가 아니라 내부 압력으로 스스로 솟구치는 지점(font '글꼴의 주조 원천'과 같은 어원)",
+          system_analogy:
+            "외부 인정이나 자극에 의존하는 것은 매번 외부 API를 폴링(Polling)하다 장애가 나면 멈추는 구조입니다. 반면 내면의 샘을 파는 것은 스스로 값을 무한히 생성하는 지연 평가 제너레이터(Lazy Generator / Infinite Stream)를 내부 모듈로 구축하는 것과 같아, 외부 의존성 없이도 계속 양질의 에너지를 공급합니다.",
+          completed: false,
+          study_date: "",
+          my_note: "",
+        },
+        {
+          id: "Book 8-47",
+          en_text:
+            "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
+          ko_trans:
+            "만약 어떤 외부의 일 때문에 고통스럽다면, 너를 괴롭히는 것은 그 사건 자체가 아니라 그것에 대한 너 자신의 판단이다. 그리고 그 판단을 지금 당장 지워버릴 힘은 바로 네 안에 있다.",
+          hanja_breakdown:
+            "[判斷(판단) · 覺醒(각성)]\n" +
+            "• 判(가를 판): 半(반 반, 소를 반으로 가름) + 刂(칼 도) → 섞여 있는 사실과 해석을 칼로 정확히 반으로 가르는 3D 단면 이미지\n" +
+            "• 斷(끊을 단): 㡭(이을 계, 실타래) + 斤(도끼 근) → 엉켜 있는 불필요한 집착의 실타래를 도끼로 단번에 끊어내는 모습\n" +
+            "• 覺(깨달을 각): 𦥯(배울 학의 윗부분, 양손으로 장막을 걷음) + 見(볼 견) → 눈앞을 가리던 착각의 커튼을 걷어내고 실체를 직시하는 모습\n" +
+            "• 醒(깰 성): 酉(술병 유) + 星(별 성, 맑게 반짝임) → 취기(감정의 혼탁함)가 가시고 밤하늘의 별처럼 정신이 또렷하게 맑아지는 이미지",
+          eng_etymology:
+            "• disturb (교란하다): dis-(사방으로 흩어짐) + turbare(소용돌이치게 하다, 라틴어 turba '군중/혼란') → 고요한 수면을 휘저어 소용돌이로 만드는 이미지(turbulence '난기류'와 동원)\n" +
+            "• judgment (판단): 라틴어 jus(법) + dicere(말하다) → 사실 위에 스스로 '법적 선고'를 내려 의미를 확정 짓는 행위",
+          system_analogy:
+            "외부 사건은 그저 원시 이벤트 페이로드(Raw Event Payload)일 뿐이며, 고통은 우리 머릿속 파서(Parser)가 그 페이로드에 `severity: CRITICAL` 태그를 잘못 매핑했을 때 발생합니다. 이벤트 자체는 바꿀 수 없지만, 미들웨어의 판단 필터(Interceptor)를 지금 즉시 수정하거나 캐시를 `clear()` 할 권한(Root Permission)은 오직 나에게 있습니다.",
+          completed: false,
+          study_date: "",
+          my_note: "",
+        },
+      ];
+
+      // ─────────────────────────────────────────────────────────────
+      // 2. 상태 관리
+      // ─────────────────────────────────────────────────────────────
+      const state = {
+        apiUrl: localStorage.getItem(STORAGE_KEYS.apiUrl) || DEFAULT_API_URL,
+        items: [],
+        unstudiedOnly: false,
+        currentId: localStorage.getItem(STORAGE_KEYS.lastId) || "",
+        revealedStep: 0, // 0: 영어원문만, 1..4: 단계별 오픈
+      };
+
+      // DOM 참조
+      const el = {
+        syncPill: document.getElementById("syncPill"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        progressFill: document.getElementById("progressFill"),
+        progressLabel: document.getElementById("progressLabel"),
+        jumpSelect: document.getElementById("jumpSelect"),
+        unstudiedToggle: document.getElementById("unstudiedToggle"),
+        studyScroll: document.getElementById("studyScroll"),
+        noteInput: document.getElementById("noteInput"),
+        saveNoteBtn: document.getElementById("saveNoteBtn"),
+        prevBtn: document.getElementById("prevBtn"),
+        doneBtn: document.getElementById("doneBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        toast: document.getElementById("toast"),
+        settingsModal: document.getElementById("settingsModal"),
+        apiUrlInput: document.getElementById("apiUrlInput"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        saveUrlBtn: document.getElementById("saveUrlBtn"),
+      };
+
+      const LAYER_META = [
+        { step: 1, key: "ko_trans", icon: "🇰🇷", title: "한국어 직역 및 의미" },
+        { step: 2, key: "hanja_breakdown", icon: "🀄", title: "한자 자형 분해 (3D 이미지 원리)" },
+        { step: 3, key: "eng_etymology", icon: "🔤", title: "영어 어원 분석" },
+        { step: 4, key: "system_analogy", icon: "💻", title: "시스템 설계 & 코딩 비유" },
+      ];
+
+      // ─────────────────────────────────────────────────────────────
+      // 3. 유틸리티
+      // ─────────────────────────────────────────────────────────────
+      function todayIso() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2000);
+      }
+
+      function setSyncPill(text, mode = "") {
+        el.syncPill.textContent = text;
+        el.syncPill.className = "sync-pill" + (mode ? " " + mode : "");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function loadLocalProgress() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.progress) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveLocalProgress(id, patch) {
+        const map = loadLocalProgress();
+        map[id] = { ...(map[id] || {}), ...patch, updatedAt: Date.now() };
+        localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(map));
+      }
+
+      function loadPendingSync() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEYS.pendingSync) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function savePendingSync(map) {
+        localStorage.setItem(STORAGE_KEYS.pendingSync, JSON.stringify(map));
+      }
+
+      function mergeLocalOverlay(items) {
+        const localMap = loadLocalProgress();
+        const pendingMap = loadPendingSync();
+        return items.map((item) => {
+          const id = item.id;
+          // 시트 연결이 없거나 아직 미동기화 항목이 있으면 로컬 값 우선 반영
+          if (!state.apiUrl && localMap[id]) {
+            return { ...item, ...localMap[id] };
+          }
+          if (pendingMap[id]) {
+            return { ...item, ...pendingMap[id] };
+          }
+          return {
+            ...item,
+            completed: Boolean(item.completed),
+            study_date: item.study_date || "",
+            my_note: item.my_note || "",
+          };
+        });
+      }
+
+      // ─────────────────────────────────────────────────────────────
+      // 4. 데이터 로드 및 시트 양방향 동기화
+      // ─────────────────────────────────────────────────────────────
+      async function fetchItemsFromSheet() {
+        if (!state.apiUrl) {
+          state.items = mergeLocalOverlay(DEMO_ITEMS);
+          setSyncPill("로컬 데모", "");
+          ensureValidSelection();
+          renderAll();
+          return;
+        }
+
+        setSyncPill("불러오는 중...", "syncing");
+        try {
+          const res = await fetch(state.apiUrl, { method: "GET" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : data.items || [];
+          if (!list.length) throw new Error("시트에 데이터가 없습니다.");
+
+          localStorage.setItem(STORAGE_KEYS.cachedItems, JSON.stringify(list));
+          state.items = mergeLocalOverlay(list);
+          setSyncPill("시트 연결됨", "online");
+          ensureValidSelection();
+          renderAll();
+          flushPendingSync();
+        } catch (err) {
+          console.warn("Sheet fetch failed:", err);
+          let fallback = DEMO_ITEMS;
+          try {
+            const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.cachedItems) || "[]");
+            if (cached.length) fallback = cached;
+          } catch {}
+          state.items = mergeLocalOverlay(fallback);
+          setSyncPill("오프라인 백업", "offline");
+          showToast("시트 연결 실패 — 로컬 백업으로 전환됨");
+          ensureValidSelection();
+          renderAll();
+        }
+      }
+
+      async function syncUpdateToSheet(payload) {
+        // 1) 항상 로컬에 즉시 백업 저장
+        saveLocalProgress(payload.id, {
+          completed: payload.completed,
+          study_date: payload.study_date,
+          my_note: payload.my_note,
+        });
+
+        if (!state.apiUrl) {
+          showToast("로컬에 저장되었습니다");
+          return;
+        }
+
+        setSyncPill("동기화 중...", "syncing");
+        try {
+          // text/plain 으로 전송하여 Google Apps Script CORS 프리플라이트(OPTIONS) 회피
+          const res = await fetch(state.apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.ok === false) throw new Error(data.error || "Apps Script 오류");
+
+          // 동기화 성공 시 pending 큐에서 제거
+          const pending = loadPendingSync();
+          delete pending[payload.id];
+          savePendingSync(pending);
+
+          setSyncPill("시트 동기화됨", "online");
+          showToast("구글 시트에 저장되었습니다");
+        } catch (err) {
+          console.warn("Sheet POST failed:", err);
+          const pending = loadPendingSync();
+          pending[payload.id] = payload;
+          savePendingSync(pending);
+          setSyncPill("로컬 대기중", "offline");
+          showToast("오프라인 — 로컬에 백업 저장됨");
+        }
+      }
+
+      async function flushPendingSync() {
+        if (!state.apiUrl) return;
+        const pending = loadPendingSync();
+        const ids = Object.keys(pending);
+        if (!ids.length) return;
+
+        for (const id of ids) {
+          try {
+            const res = await fetch(state.apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(pending[id]),
+            });
+            if (res.ok) {
+              delete pending[id];
+              savePendingSync(pending);
+            }
+          } catch {
+            break;
+          }
+        }
+      }
+
+      // ─────────────────────────────────────────────────────────────
+      // 5. 필터링 및 현재 절 선택
+      // ─────────────────────────────────────────────────────────────
+      function getVisibleItems() {
+        if (!state.unstudiedOnly) return state.items;
+        return state.items.filter((it) => !it.completed);
+      }
+
+      function getCurrentIndex(visible) {
+        const idx = visible.findIndex((it) => it.id === state.currentId);
+        return idx >= 0 ? idx : 0;
+      }
+
+      function ensureValidSelection() {
+        const visible = getVisibleItems();
+        if (!visible.length) return;
+        if (!visible.some((it) => it.id === state.currentId)) {
+          state.currentId = visible[0].id;
+          state.revealedStep = 0;
+        }
+      }
+
+      function selectVerseById(id) {
+        state.currentId = id;
+        state.revealedStep = 0;
+        localStorage.setItem(STORAGE_KEYS.lastId, id);
+        stopSpeech();
+        renderAll();
+        el.studyScroll.scrollTop = 0;
+      }
+
+      // ─────────────────────────────────────────────────────────────
+      // 6. 음성 읽기 (TTS)
+      // ─────────────────────────────────────────────────────────────
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function speakEnglish(text) {
+        if (!("speechSynthesis" in window)) {
+          showToast("이 브라우저는 음성 읽기를 지원하지 않습니다");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ─────────────────────────────────────────────────────────────
+      // 7. 렌더링
+      // ─────────────────────────────────────────────────────────────
+      function renderHeader() {
+        const total = state.items.length;
+        const doneCount = state.items.filter((it) => it.completed).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+        el.progressFill.style.width = `${pct}%`;
+        el.progressLabel.textContent = `완료 ${doneCount} / ${total}절`;
+
+        el.unstudiedToggle.classList.toggle("active", state.unstudiedOnly);
+
+        const visible = getVisibleItems();
+        el.jumpSelect.innerHTML = "";
+        if (!visible.length) {
+          const opt = document.createElement("option");
+          opt.textContent = "표시할 구절 없음";
+          el.jumpSelect.appendChild(opt);
+          return;
+        }
+
+        visible.forEach((it) => {
+          const opt = document.createElement("option");
+          opt.value = it.id;
+          opt.textContent = `${it.completed ? "✓ " : "○ "}${it.id}`;
+          if (it.id === state.currentId) opt.selected = true;
+          el.jumpSelect.appendChild(opt);
+        });
+      }
+
+      function renderStudyCanvas() {
+        const visible = getVisibleItems();
+        if (!visible.length) {
+          el.studyScroll.innerHTML = `
+            <div class="empty-state">
+              🎉 모든 구절을 학습 완료했습니다!<br /><br />
+              상단의 <strong>[미학습만]</strong> 필터를 해제하면<br />
+              완료한 구절도 다시 복습할 수 있습니다.
+            </div>
+          `;
+          el.noteInput.value = "";
+          el.noteInput.disabled = true;
+          el.saveNoteBtn.disabled = true;
+          el.prevBtn.disabled = true;
+          el.nextBtn.disabled = true;
+          el.doneBtn.disabled = true;
+          return;
+        }
+
+        const idx = getCurrentIndex(visible);
+        const item = visible[idx];
+        state.currentId = item.id;
+
+        const allOpen = state.revealedStep >= 4;
+        const nextStepNum = state.revealedStep + 1;
+        const nextLayer = LAYER_META.find((l) => l.step === nextStepNum);
+
+        const layersHtml = LAYER_META.map((layer) => {
+          const isOpen = state.revealedStep >= layer.step;
+          const isNext = state.revealedStep + 1 === layer.step;
+          const statusText = isOpen
+            ? "열림"
+            : isNext
+            ? `터치 ${layer.step} · 탭하여 열기`
+            : `잠금 (${layer.step}단계)`;
+          const content = item[layer.key] || "(아직 생성되지 않은 항목입니다)";
+
+          return `
+            <section
+              class="layer-card ${isOpen ? "open" : "locked"} ${isNext ? "next-up" : ""}"
+              data-step="${layer.step}"
+              role="button"
+              tabindex="0"
+            >
+              <div class="layer-head">
+                <span class="layer-title">${layer.icon} ${layer.title}</span>
+                <span class="layer-status">${statusText}</span>
+              </div>
+              <div class="layer-body">${escapeHtml(content)}</div>
+            </section>
+          `;
+        }).join("");
+
+        el.studyScroll.innerHTML = `
+          <div class="verse-meta">
+            <div class="verse-badge">
+              <span>${escapeHtml(item.id)}</span>
+              ${item.completed ? `<span class="done-tag">✓ 완료${item.study_date ? " · " + escapeHtml(item.study_date) : ""}</span>` : ""}
+            </div>
+            <div class="verse-tools">
+              <button id="ttsBtn" class="mini-btn" type="button">🔊 듣기</button>
+              <button id="toggleAllBtn" class="mini-btn" type="button">
+                ${allOpen ? "모두 접기" : "모두 펼치기"}
+              </button>
+            </div>
+          </div>
+
+          <article class="en-card">
+            <div class="card-kicker">
+              <span>1단계 · ENGLISH ORIGINAL</span>
+              <span>${idx + 1} / ${visible.length}</span>
+            </div>
+            <p class="en-text">${escapeHtml(item.en_text)}</p>
+          </article>
+
+          <button id="revealNextBtn" class="reveal-cta ${allOpen ? "all-open" : ""}" type="button">
+            <span>
+              ${
+                allOpen
+                  ? "✨ 4단계 학습 카드가 모두 열렸습니다"
+                  : `👆 화면 터치로 열기 (${nextStepNum}/4): ${nextLayer.icon} ${nextLayer.title}`
+              }
+            </span>
+            <span>${allOpen ? "접기" : "열기"}</span>
+          </button>
+
+          ${layersHtml}
+        `;
+
+        // 카드 및 버튼 이벤트 바인딩
+        document.getElementById("ttsBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakEnglish(item.en_text);
+        });
+
+        document.getElementById("toggleAllBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.revealedStep = allOpen ? 0 : 4;
+          renderStudyCanvas();
+        });
+
+        document.getElementById("revealNextBtn").addEventListener("click", () => {
+          if (state.revealedStep < 4) {
+            state.revealedStep += 1;
+          } else {
+            state.revealedStep = 0;
+          }
+          renderStudyCanvas();
+          scrollToRevealedCard(state.revealedStep);
+        });
+
+        el.studyScroll.querySelectorAll(".layer-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const step = Number(card.dataset.step);
+            if (state.revealedStep < step) {
+              // 순차 오픈 원칙: 다음 단계부터 하나씩 열거나, 사용자가 특정 잠금 카드를 직접 탭하면 1단계 전진
+              state.revealedStep = Math.min(4, state.revealedStep + 1);
+              renderStudyCanvas();
+              scrollToRevealedCard(state.revealedStep);
+            }
+          });
+        });
+
+        // 하단 독 업데이트
+        el.noteInput.disabled = false;
+        el.saveNoteBtn.disabled = false;
+        el.noteInput.value = item.my_note || "";
+
+        el.prevBtn.disabled = idx <= 0;
+        el.nextBtn.disabled = idx >= visible.length - 1;
+        el.doneBtn.disabled = false;
+        el.doneBtn.classList.toggle("completed", Boolean(item.completed));
+        el.doneBtn.textContent = item.completed ? "✓ 학습 완료됨" : "✓ 학습 완료 체크";
+      }
+
+      function scrollToRevealedCard(step) {
+        if (step <= 0) return;
+        const target = el.studyScroll.querySelector(`.layer-card[data-step="${step}"]`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderStudyCanvas();
+      }
+
+      // ─────────────────────────────────────────────────────────────
+      // 8. 사용자 액션 이벤트
+      // ─────────────────────────────────────────────────────────────
+      el.jumpSelect.addEventListener("change", (e) => {
+        selectVerseById(e.target.value);
+      });
+
+      el.unstudiedToggle.addEventListener("click", () => {
+        state.unstudiedOnly = !state.unstudiedOnly;
+        ensureValidSelection();
+        renderAll();
+      });
+
+      el.prevBtn.addEventListener("click", () => {
+        const visible = getVisibleItems();
+        const idx = getCurrentIndex(visible);
+        if (idx > 0) selectVerseById(visible[idx - 1].id);
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const visible = getVisibleItems();
+        const idx = getCurrentIndex(visible);
+        if (idx < visible.length - 1) selectVerseById(visible[idx + 1].id);
+      });
+
+      el.doneBtn.addEventListener("click", () => {
+        const item = state.items.find((it) => it.id === state.currentId);
+        if (!item) return;
+
+        item.completed = !item.completed;
+        item.study_date = item.completed ? todayIso() : "";
+        item.my_note = el.noteInput.value.trim();
+
+        const payload = {
+          id: item.id,
+          completed: item.completed,
+          study_date: item.study_date,
+          my_note: item.my_note,
+        };
+
+        if (state.unstudiedOnly && item.completed) {
+          ensureValidSelection();
+        }
+        renderAll();
+        syncUpdateToSheet(payload);
+      });
+
+      function handleSaveNote() {
+        const item = state.items.find((it) => it.id === state.currentId);
+        if (!item) return;
+        item.my_note = el.noteInput.value.trim();
+
+        syncUpdateToSheet({
+          id: item.id,
+          completed: Boolean(item.completed),
+          study_date: item.study_date || "",
+          my_note: item.my_note,
+        });
+      }
+
+      el.saveNoteBtn.addEventListener("click", handleSaveNote);
+      el.noteInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          el.noteInput.blur();
+          handleSaveNote();
+        }
+      });
+
+      // 설정 모달
+      el.settingsBtn.addEventListener("click", () => {
+        el.apiUrlInput.value = state.apiUrl;
+        el.settingsModal.classList.add("open");
+      });
+
+      el.closeModalBtn.addEventListener("click", () => {
+        el.settingsModal.classList.remove("open");
+      });
+
+      el.settingsModal.addEventListener("click", (e) => {
+        if (e.target === el.settingsModal) {
+          el.settingsModal.classList.remove("open");
+        }
+      });
+
+      el.saveUrlBtn.addEventListener("click", () => {
+        const url = el.apiUrlInput.value.trim();
+        state.apiUrl = url;
+        if (url) {
+          localStorage.setItem(STORAGE_KEYS.apiUrl, url);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.apiUrl);
+        }
+        el.settingsModal.classList.remove("open");
+        fetchItemsFromSheet();
+      });
+
+      el.refreshBtn.addEventListener("click", () => {
+        fetchItemsFromSheet();
+      });
+
+      // ─────────────────────────────────────────────────────────────
+      // 9. 앱 초기화
+      // ─────────────────────────────────────────────────────────────
+      fetchItemsFromSheet();
+    })();
+  </script>
+</body>
+</html>
