@@ -492,6 +492,223 @@
       margin-top: 6px;
     }
 
+    /* ── 노안 맞춤 클릭 가능 한자 & 초대형 확대 모달 ── */
+    .hanja-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--purple);
+      opacity: 0.9;
+    }
+
+    .hanja-char {
+      display: inline-block;
+      font-size: 1.24em;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 0 4px;
+      margin: 0 1px;
+      border-radius: 6px;
+      color: #f7e9ff;
+      background: rgba(179, 157, 255, 0.16);
+      border-bottom: 1.5px solid rgba(179, 157, 255, 0.55);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .hanja-char:active {
+      transform: scale(0.94);
+      background: rgba(179, 157, 255, 0.34);
+    }
+
+    .hanja-modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      background: #121722;
+      border: 1px solid rgba(179, 157, 255, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .hanja-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hanja-modal-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 2px;
+    }
+
+    .hanja-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+    }
+
+    .hanja-glyph-box {
+      width: 148px;
+      height: 148px;
+      border-radius: 16px;
+      background:
+        linear-gradient(to right, transparent 49.5%, rgba(216, 174, 94, 0.16) 49.5%, rgba(216, 174, 94, 0.16) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(216, 174, 94, 0.16) 49.5%, rgba(216, 174, 94, 0.16) 50.5%, transparent 50.5%),
+        #151c29;
+      border: 1.5px solid rgba(216, 174, 94, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 108px;
+      line-height: 1;
+      color: #fff9ec;
+      font-family: "Noto Serif KR", "Batang", "AppleMyungjo", "Songti SC", serif;
+      user-select: none;
+    }
+
+    .hanja-kr {
+      font-size: 21px;
+      font-weight: 800;
+      color: #f4d084;
+    }
+
+    .hanja-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .hanja-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .hanja-eq-chip {
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(179, 157, 255, 0.16);
+      border: 1px solid rgba(179, 157, 255, 0.42);
+      color: #f4e8ff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hanja-eq-plus {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .hanja-tree-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 0.02em;
+    }
+
+    .hanja-tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hanja-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .hanja-node:active {
+      background: var(--surface-2);
+    }
+
+    .hanja-node-depth-1 { margin-left: 0; border-left: 3px solid var(--purple); }
+    .hanja-node-depth-2 { margin-left: 14px; border-left: 3px solid var(--accent); }
+    .hanja-node-depth-3 { margin-left: 28px; border-left: 3px solid var(--cyan); }
+
+    .hanja-node-glyph {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #0d121c;
+      border: 1px solid rgba(216, 174, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff6e0;
+      font-family: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
+    }
+
+    .hanja-node-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hanja-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hanja-node-kr {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #f3d287;
+    }
+
+    .hanja-node-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .hanja-node-img {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
     /* Empty state */
     .empty-state {
       text-align: center;
@@ -776,7 +993,22 @@
     </div>
   </div>
 
+  <!-- Hanja Giant Zoom & Recursive Breakdown Modal -->
+  <div id="hanjaModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="hanja-modal">
+      <div class="hanja-modal-top">
+        <button id="hanjaBackBtn" class="btn-secondary" type="button" style="visibility: hidden;">
+          ← 이전 한자
+        </button>
+        <span style="font-size: 13px; font-weight: 700; color: var(--purple);">🔍 한자 초대형 분해</span>
+        <button id="closeHanjaModalBtn" class="btn-secondary" type="button">닫기 ✕</button>
+      </div>
+      <div id="hanjaModalBody" class="hanja-modal-scroll"></div>
+    </div>
+  </div>
+
   <script src="./word_dict.js"></script>
+  <script src="./hanja_dict.js"></script>
   <script>
     (() => {
       // ─────────────────────────────────────────────────────────────
@@ -1273,6 +1505,148 @@
         });
       }
 
+      // 한자 텍스트 안의 모든 한자를 큰 탭 가능 버튼으로 변환
+      function renderClickableHanja(text) {
+        const src = String(text || "");
+        const hanjaRe = /[\u4E00-\u9FFF\u3400-\u4DBF\u{20000}-\u{2A6DF}]/gu;
+        let out = "";
+        let lastIdx = 0;
+        let match;
+        while ((match = hanjaRe.exec(src)) !== null) {
+          out += escapeHtml(src.slice(lastIdx, match.index));
+          const ch = match[0];
+          out += `<span class="hanja-char" data-hanja="${escapeHtml(ch)}" role="button" tabindex="0">${escapeHtml(ch)}</span>`;
+          lastIdx = hanjaRe.lastIndex;
+        }
+        out += escapeHtml(src.slice(lastIdx));
+        return out;
+      }
+
+      const hanjaModal = document.getElementById("hanjaModal");
+      const hanjaModalBody = document.getElementById("hanjaModalBody");
+      const hanjaBackBtn = document.getElementById("hanjaBackBtn");
+      const closeHanjaModalBtn = document.getElementById("closeHanjaModalBtn");
+      let hanjaHistory = [];
+
+      function buildHanjaTreeNodes(char, depth = 1, visited = new Set()) {
+        const dict = window.HANJA_DICT || {};
+        const entry = dict[char];
+        if (!entry || !entry.parts || !entry.parts.length || depth > 3) return [];
+
+        const nodes = [];
+        for (const p of entry.parts) {
+          if (visited.has(p)) continue;
+          const nextVisited = new Set(visited);
+          nextVisited.add(p);
+          const pEntry = dict[p] || { kr: p, img: "기본 구성 요소입니다.", parts: [] };
+          const hasSub = pEntry.parts && pEntry.parts.length > 0;
+          nodes.push({
+            char: p,
+            depth,
+            kr: pEntry.kr,
+            img: pEntry.img,
+            parts: pEntry.parts || [],
+            isAtomic: !hasSub,
+          });
+          if (hasSub) {
+            nodes.push(...buildHanjaTreeNodes(p, depth + 1, nextVisited));
+          }
+        }
+        return nodes;
+      }
+
+      function openHanjaModal(char, pushHistory = true) {
+        if (!char) return;
+        if (pushHistory && hanjaHistory[hanjaHistory.length - 1] !== char) {
+          hanjaHistory.push(char);
+        }
+
+        const dict = window.HANJA_DICT || {};
+        const entry = dict[char] || {
+          kr: char,
+          img: "사전에 상세 분해가 등록되지 않은 한자입니다.",
+          parts: [],
+        };
+
+        const eqHtml =
+          entry.parts && entry.parts.length
+            ? `<div class="hanja-eq">
+                <span style="font-size:14px; color:var(--text-soft); font-weight:700;">분해:</span>
+                ${entry.parts
+                  .map((p) => {
+                    const pe = dict[p];
+                    return `<button class="hanja-eq-chip" data-zoom-hanja="${escapeHtml(p)}" type="button">${escapeHtml(p)} ${pe ? "(" + escapeHtml(pe.kr) + ")" : ""}</button>`;
+                  })
+                  .join(`<span class="hanja-eq-plus">+</span>`)}
+              </div>`
+            : `<div style="font-size:13px; color:var(--green); font-weight:700;">✨ 더 이상 쪼개지지 않는 원초적 상형(기본 부수)입니다</div>`;
+
+        const treeNodes = buildHanjaTreeNodes(char, 1, new Set([char]));
+        const treeHtml = treeNodes.length
+          ? `
+            <div class="hanja-tree-title">🧩 끝까지 쪼개 보기 (각 글자를 탭하면 크게 확대돼요)</div>
+            <div class="hanja-tree-list">
+              ${treeNodes
+                .map(
+                  (n) => `
+                  <div class="hanja-node hanja-node-depth-${Math.min(3, n.depth)}" data-zoom-hanja="${escapeHtml(n.char)}" role="button" tabindex="0">
+                    <div class="hanja-node-glyph">${escapeHtml(n.char)}</div>
+                    <div class="hanja-node-info">
+                      <div class="hanja-node-head">
+                        <span class="hanja-node-kr">${escapeHtml(n.kr)}</span>
+                        <span class="hanja-node-tag">${n.isAtomic ? "원초 상형" : n.parts.join(" + ")}</span>
+                      </div>
+                      <div class="hanja-node-img">${escapeHtml(n.img)}</div>
+                    </div>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
+        hanjaModalBody.innerHTML = `
+          <div class="hanja-hero">
+            <div class="hanja-glyph-box">${escapeHtml(char)}</div>
+            <div class="hanja-kr">${escapeHtml(entry.kr)}</div>
+            <div class="hanja-desc">${escapeHtml(entry.img)}</div>
+            ${eqHtml}
+          </div>
+          ${treeHtml}
+        `;
+
+        hanjaBackBtn.style.visibility = hanjaHistory.length > 1 ? "visible" : "hidden";
+        hanjaModal.classList.add("open");
+        hanjaModalBody.scrollTop = 0;
+
+        hanjaModalBody.querySelectorAll("[data-zoom-hanja]").forEach((node) => {
+          node.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openHanjaModal(node.dataset.zoomHanja, true);
+          });
+        });
+      }
+
+      hanjaBackBtn.addEventListener("click", () => {
+        if (hanjaHistory.length > 1) {
+          hanjaHistory.pop();
+          openHanjaModal(hanjaHistory[hanjaHistory.length - 1], false);
+        }
+      });
+
+      closeHanjaModalBtn.addEventListener("click", () => {
+        hanjaHistory = [];
+        hanjaModal.classList.remove("open");
+      });
+
+      hanjaModal.addEventListener("click", (e) => {
+        if (e.target === hanjaModal) {
+          hanjaHistory = [];
+          hanjaModal.classList.remove("open");
+        }
+      });
+
       // 영문 텍스트의 모든 영단어를 탭 가능한 span으로 변환
       function renderClickableEnglish(text) {
         const src = String(text || "");
@@ -1450,6 +1824,14 @@
             ? `터치 ${layer.step} · 탭하여 열기`
             : `잠금 (${layer.step}단계)`;
           const content = item[layer.key] || "(아직 생성되지 않은 항목입니다)";
+          const bodyHtml =
+            layer.step === 2 && isOpen
+              ? renderClickableHanja(content)
+              : escapeHtml(content);
+          const hanjaHintHtml =
+            layer.step === 2 && isOpen
+              ? `<div class="hanja-hint">🔍 아무 한자나 탭하면 초대형 확대 + 끝까지 쪼개서 볼 수 있어요</div>`
+              : "";
 
           return `
             <section
@@ -1462,7 +1844,8 @@
                 <span class="layer-title">${layer.icon} ${layer.title}</span>
                 <span class="layer-status">${statusText}</span>
               </div>
-              <div class="layer-body">${escapeHtml(content)}</div>
+              <div class="layer-body">${bodyHtml}</div>
+              ${hanjaHintHtml}
             </section>
           `;
         }).join("");
@@ -1493,6 +1876,15 @@
 
           ${layersHtml}
         `;
+
+        // 한자 터치 초대형 확대 + 끝까지 분해 모달 이벤트
+        el.studyScroll.querySelectorAll(".hanja-char").forEach((hanjaEl) => {
+          hanjaEl.addEventListener("click", (e) => {
+            e.stopPropagation();
+            hanjaHistory = [];
+            openHanjaModal(hanjaEl.dataset.hanja, true);
+          });
+        });
 
         // 영단어 터치 발음 + 뜻 팝업 이벤트
         el.studyScroll.querySelectorAll(".en-word").forEach((wordEl) => {

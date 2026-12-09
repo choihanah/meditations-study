@@ -29,12 +29,13 @@ const EXPECTED_HEADERS = [
   'my_note',
 ];
 
-function getTargetSheet_() {
+function getTargetSheet_(requestedName) {
   const ss = SPREADSHEET_ID
     ? SpreadsheetApp.openById(SPREADSHEET_ID)
     : SpreadsheetApp.getActiveSpreadsheet();
-  if (PREFERRED_SHEET_NAME) {
-    const named = ss.getSheetByName(PREFERRED_SHEET_NAME);
+  const targetName = String(requestedName || PREFERRED_SHEET_NAME || '').trim();
+  if (targetName) {
+    const named = ss.getSheetByName(targetName);
     if (named) return named;
   }
   return ss.getSheets()[0];
@@ -71,7 +72,8 @@ function todayKst_() {
  */
 function doGet(e) {
   try {
-    const sheet = getTargetSheet_();
+    const requestedSheet = e && e.parameter && e.parameter.sheet ? String(e.parameter.sheet).trim() : '';
+    const sheet = getTargetSheet_(requestedSheet);
     const lastRow = sheet.getLastRow();
     const lastCol = sheet.getLastColumn();
 
@@ -143,7 +145,10 @@ function doPost(e) {
       return jsonResponse_({ ok: false, error: '필수 필드 id가 누락되었습니다.' });
     }
 
-    const sheet = getTargetSheet_();
+    const requestedSheet = String(
+      payload.sheet || (e && e.parameter && e.parameter.sheet) || ''
+    ).trim();
+    const sheet = getTargetSheet_(requestedSheet);
     const lastRow = sheet.getLastRow();
     const lastCol = sheet.getLastColumn();
 
